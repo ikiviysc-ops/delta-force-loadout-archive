@@ -15,6 +15,7 @@
   const grid = document.getElementById('build-grid');
   const tableFilter = document.getElementById('table-filter');
   const modeTabs = document.getElementById('mode-tabs');
+  const sourcePicker = document.getElementById('source-picker-trigger');
   const searchInput = document.getElementById('search-input');
   const categoryFilter = document.getElementById('category-filter');
   const tierFilter = document.getElementById('tier-filter');
@@ -31,6 +32,23 @@
     [categoryFilter, document.getElementById('category-select-wrap')],
     [tierFilter, document.getElementById('tier-select-wrap')]
   ]);
+  let themeChoice = localStorage.getItem('ikiviy-theme') || 'system';
+
+  function applyTheme(choice = themeChoice) {
+    themeChoice = choice;
+    document.documentElement.dataset.theme = choice;
+    const button = document.getElementById('theme-toggle');
+    const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+    button?.setAttribute('aria-pressed', String(choice !== 'system'));
+    if (button) button.querySelector('span').textContent = choice === 'system' ? '系统' : dark ? '深色' : '浅色';
+    try { localStorage.setItem('ikiviy-theme', choice); } catch (_) { /* storage may be unavailable */ }
+  }
+
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    applyTheme(themeChoice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : themeChoice === 'dark' ? 'light' : 'dark');
+  });
+  applyTheme();
+
   const selectPopover = document.createElement('div');
   selectPopover.id = 'select-popover';
   selectPopover.className = 'custom-select-menu';
@@ -685,6 +703,23 @@
 
 
 
+  sourcePicker?.addEventListener('click', () => {
+    const options = tables.map(table => `<button class="custom-select-option" role="option" type="button" data-table="${escapeHtml(table.id)}" aria-selected="${table.id === tableId}"><span>${escapeHtml(table.name)}</span>${table.id === tableId ? '<span class="option-check">✓</span>' : ''}</button>`).join('');
+    selectPopover.innerHTML = options;
+    selectPopover.setAttribute('aria-label', '选择方案来源');
+    selectPopover.hidden = false;
+    sourcePicker.setAttribute('aria-expanded', 'true');
+    placePopover(sourcePicker);
+  });
+
+  selectPopover.addEventListener('click', event => {
+    const option = event.target.closest('[data-table]');
+    if (!option) return;
+    sourcePicker.setAttribute('aria-expanded', 'false');
+    selectPopover.hidden = true;
+    loadTable(option.dataset.table);
+  });
+
   tableFilter.addEventListener('change', () => loadTable(tableFilter.value));
 
   document.getElementById('search-form').addEventListener('submit', event => {
@@ -709,6 +744,18 @@
   favoriteFilter.addEventListener('click', () => { onlyFavorites = !onlyFavorites; render(); });
   document.getElementById('reset-filters').addEventListener('click', resetFilters);
   document.getElementById('empty-reset').addEventListener('click', resetFilters);
+
+  grid.addEventListener('pointermove', event => {
+    const card = event.target.closest('.build-card');
+    if (!card || event.pointerType !== 'mouse') return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+    card.classList.add('spotlight-active');
+  });
+  grid.addEventListener('pointerleave', event => {
+    event.target.querySelectorAll('.spotlight-active').forEach(card => card.classList.remove('spotlight-active'));
+  });
 
   grid.addEventListener('click', event => {
     const variant = event.target.closest('.variant-trigger');

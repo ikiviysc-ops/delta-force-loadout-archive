@@ -1,22 +1,48 @@
-/* Final design system pass: consistent tactical contrast, depth, and focus states. */
-:root { --canvas: #f2f2f4; --line: #e2e2e5; --red: #c11230; --red-hover: #a40e27; }
-.build-card { border-radius: 12px; }
-.weapon-visual { background: radial-gradient(ellipse at 50% 52%, #fff 0, #f8f8f9 72%); }
-.weapon-visual-grid { opacity: .48; background-size: 24px 24px; }
-.visual-info { letter-spacing: .08em; }
-.card-top { padding-top: 13px; }
-.card-meta .pill { border-radius: 4px; }
-.card-meta .pill.tier { letter-spacing: .025em; }
-.mode-tab { border-radius: 4px; }
-.mode-tab[aria-pressed="true"] { color: #fff; border-color: var(--red); background: var(--red); }
-.mode-tab[aria-pressed="true"] small { color: rgba(255,255,255,.84); }
-.search-submit, .copy-button { border-radius: 4px; letter-spacing: .01em; }
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .build-card { transition: transform .28s cubic-bezier(.2,.65,.25,1), border-color .2s, box-shadow .28s; }
-  .build-card:hover { transform: translateY(-3px); }
+/* System dark mode and refined card motion. */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --canvas:#101114; --surface:#191a1f; --surface-raised:#202127; --ink:#f2f2f4; --muted:#a4a5ad; --quiet:#858791; --line:#303138; --line-strong:#41424b; --red:#f04a63; --red-hover:#ff667c; --red-soft:#321c22; --shadow-card:0 8px 26px rgba(0,0,0,.28); }
+  body { color:var(--ink); background:radial-gradient(ellipse at 50% -15%,#22232a 0%,var(--canvas) 58%); }
+  .hero-topline .count-item strong,.section-heading h2,.weapon-name { color:var(--ink); }
+  .table-picker,.custom-select-trigger,.favorites-filter,.search-box { color:var(--ink); border-color:var(--line); background:#1b1c21; }
+  .table-picker select,.select-current,.custom-select-trigger,.favorites-filter { color:var(--ink); }
+  .select-caption,.weapon-overline,.weapon-overline span,.detail-caption,.copy-hint,.results-bar p { color:#a5a6ae; }
+  .filter-panel { border-color:var(--line); background:rgba(25,26,31,.94); }
+  .search-box input { color:var(--ink); }
+  .search-box input::placeholder { color:#898b95; }
+  .custom-select-menu { color:var(--ink); border-color:#383941; background:rgba(29,30,36,.98); }
+  .custom-select-option { color:#e6e6ea; }
+  .custom-select-option:hover,.custom-select-option:focus-visible { color:#ff8192; background:#342127; }
+  .build-card { border-color:#303138; background:#191a1f; }
+  .build-card:hover { border-color:rgba(240,74,99,.55); }
+  .weapon-visual { border-color:#303138; background:radial-gradient(ellipse at 50% 50%,#2b2c33,#1a1b20 75%); }
+  .weapon-visual-grid { opacity:.22; background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px); }
+  .weapon-art .weapon-body { fill:#d2d3d8; stroke:#777982; }
+  .weapon-art .weapon-detail { fill:#92949c; stroke:#555761; }
+  .weapon-art .weapon-line { stroke:#292a30; }
+  .visual-info { border-color:#41424a; color:#dedee2; background:rgba(24,25,30,.9); }
+  .detail-name,.code-heading { color:#e1e1e5; }
+  .detail-row { border-color:#34353c; }
+  .variant-select { color:#ececf0; border-color:#3b3c44; background:#202127; }
+  .single-variant { color:#dddde2; }
+  .pill { color:#d0d0d5; background:#2a2b32; }
+  .pill.tier.is-unrated { color:#d0d0d5; background:#2a2b32; }
+  .code-box { color:#e6e6eb; border-color:#3a3b43; background:#131419; }
+  .favorite-button { color:#c1c2c9; border-color:#41424a; background:#202127; }
+  .mode-tab { color:#c5c6ce; border-color:#373840; background:#1b1c21; }
+  .mode-tab[aria-pressed="true"] { color:#fff; background:var(--red); }
+  .weapon-name { background:linear-gradient(112deg,#f4f4f6 20%,#f4f4f6 36%,#ff526e 44%,#ffb5c0 49%,#f4f4f6 57%,#f4f4f6 80%); background-size:250% 100%; background-position:100% center; background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .weapon-fallback .weapon-art .weapon-body { fill:#dedfe3; }
+  .empty-state { color:var(--ink); border-color:#40414a; background:#191a1f; }
+  .reset-button { color:#c0c1c8; }
 }
-@media (max-width: 520px) {
-  .filter-panel { backdrop-filter: blur(10px); }
-  .build-card { border-radius: 10px; }
+@media (prefers-color-scheme: dark) and (prefers-reduced-motion: no-preference) and (hover:hover) {
+  .build-card:hover { box-shadow:0 12px 32px rgba(0,0,0,.4),0 0 0 1px rgba(240,74,99,.16); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover:hover) {
+  .build-card::after { position:absolute; inset:0; content:''; border-radius:inherit; background:linear-gradient(115deg,transparent 35%,rgba(191,16,45,.055) 50%,transparent 65%); transform:translateX(-110%); pointer-events:none; }
+  .build-card:hover::after { animation:card-sheen .8s ease both; }
+  .weapon-visual::after { position:absolute; z-index:2; left:0; right:0; top:-20%; height:1px; content:''; background:linear-gradient(90deg,transparent,var(--red),transparent); opacity:0; pointer-events:none; }
+  .build-card:hover .weapon-visual::after { animation:weapon-scan .8s ease both; }
+  @keyframes card-sheen { to { transform:translateX(110%); } }
+  @keyframes weapon-scan { 20% { opacity:.8; } 100% { transform:translateY(180px); opacity:0; } }
 }

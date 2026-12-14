@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./showcase.css">
   <link rel="stylesheet" href="./design-polish.css">
+  <link rel="stylesheet" href="./spotlight.css">
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -18,7 +19,7 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8m2-7v4m-8-2v2"/></svg></span>
       <span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span>
     </a>
-    <div class="topbar-right"><span class="edition-label">改枪码与枪械图鉴</span><a class="source-link" href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始方案 <span aria-hidden="true">↗</span></a></div>
+      <div class="topbar-right"><span class="edition-label">改枪码与枪械图鉴</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg><span>深色</span></button><button class="source-link source-picker-trigger" id="source-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="source-picker-label">方案来源</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button></div>
   </header>
 
   <main id="top">
@@ -43,7 +44,7 @@
         <span class="stage-cross stage-cross-a" aria-hidden="true"></span><span class="stage-cross stage-cross-b" aria-hidden="true"></span>
         <span class="stage-label stage-label-top">IKIVIY <i>·</i> DIGITAL ARMORY</span>
         <button class="stage-pause" id="stage-pause" type="button" aria-pressed="false" aria-label="暂停自动展示"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zm4 0h2v8H7z"/></svg><span>暂停展示</span></button>
-        <div class="stage-weapon-wrap"><img class="stage-weapon" src="./assets/showcase/official-01.webp" data-layout="poster" alt="三角洲行动官方青瓷主题枪械皮肤宣传图" width="1600" height="900" fetchpriority="high"></div>
+        <div class="hero-visual"><div class="stage-weapon-wrap"><img class="stage-weapon" src="./assets/showcase/official-01.webp" data-layout="poster" alt="三角洲行动官方青瓷主题枪械皮肤宣传图" width="1600" height="900" fetchpriority="high"></div></div>
         <div class="stage-scanline" aria-hidden="true"></div>
         <div class="stage-copy">
           <span class="stage-caption" id="stage-caption">青瓷主题 · 官方枪械外观展示</span>
