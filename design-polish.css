@@ -1,0 +1,22 @@
+/* Final design system pass: consistent tactical contrast, depth, and focus states. */
+:root { --canvas: #f2f2f4; --line: #e2e2e5; --red: #c11230; --red-hover: #a40e27; }
+.build-card { border-radius: 12px; }
+.weapon-visual { background: radial-gradient(ellipse at 50% 52%, #fff 0, #f8f8f9 72%); }
+.weapon-visual-grid { opacity: .48; background-size: 24px 24px; }
+.visual-info { letter-spacing: .08em; }
+.card-top { padding-top: 13px; }
+.card-meta .pill { border-radius: 4px; }
+.card-meta .pill.tier { letter-spacing: .025em; }
+.mode-tab { border-radius: 4px; }
+.mode-tab[aria-pressed="true"] { color: #fff; border-color: var(--red); background: var(--red); }
+.mode-tab[aria-pressed="true"] small { color: rgba(255,255,255,.84); }
+.search-submit, .copy-button { border-radius: 4px; letter-spacing: .01em; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .build-card { transition: transform .28s cubic-bezier(.2,.65,.25,1), border-color .2s, box-shadow .28s; }
+  .build-card:hover { transform: translateY(-3px); }
+}
+@media (max-width: 520px) {
+  .filter-panel { backdrop-filter: blur(10px); }
+  .build-card { border-radius: 10px; }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "official-01",
+    "name": "青瓷主题",
+    "weapon": "官方宣传图中的枪械（型号未标注）",
+    "collection": "官方枪械外观",
+    "src": "./assets/showcase/official-01.webp",
+    "width": 1600,
+    "height": 900,
+    "sourceUrl": "https://sg-deltaforce.playerinfinite.com/cms/nrft/feeds/pic/_688bba7b44730ad7c9fa1ec6acdc51105e49a67d-3840x2160-ori_s_80_50_ori_q_80.webp",
+    "sourcePage": "https://sg-deltaforce.playerinfinite.com/cms/nrft/feeds/pic/_688bba7b44730ad7c9fa1ec6acdc51105e49a67d-3840x2160-ori_s_80_50_ori_q_80.webp",
+    "credit": "Delta Force / Level Infinite 官方 CDN 宣传素材；展示主题为描述性标签，非已核实皮肤名",
+    "layout": "poster"
+  },
+  {
+    "id": "official-02",
+    "name": "战术涂装",
+    "weapon": "官方宣传图中的枪械（型号未标注）",
+    "collection": "官方枪械外观",
+    "src": "./assets/showcase/official-02.webp",
+    "width": 1600,
+    "height": 900,
+    "sourceUrl": "https://sg-deltaforce.playerinfinite.com/cms/nrft/feeds/pic/_2068c62c9847553e7f39df02091bba19666e39b7-3840x2160-ori_s_80_50_ori_q_80.webp",
+    "sourcePage": "https://sg-deltaforce.playerinfinite.com/cms/nrft/feeds/pic/_2068c62c9847553e7f39df02091bba19666e39b7-3840x2160-ori_s_80_50_ori_q_80.webp",
+    "credit": "Delta Force / Level Infinite 官方 CDN 宣传素材；展示主题为描述性标签，非已核实皮肤名",
+    "layout": "poster"
+  },
+  {
+    "id": "official-03",
+    "name": "霓虹贴纸主题",
+    "weapon": "官方宣传图中的枪械（型号未标注）",
+    "collection": "官方枪械外观",
+    "src": "./assets/showcase/official-03.webp",
+    "width": 1600,
+    "height": 900,
+    "sourceUrl": "https://sg-deltaforce.playerinfinite.com/cms/nrft/feeds/pic/_d54ab8cdd4e0c4a0f26cc39ec5ba5a777affba02-3840x2160-ori_s_80_50_ori_q_80.webp",
+    "sourcePage": "https://sg-deltaforce.playerinfinite.com/cms/nrft/feeds/pic/_d54ab8cdd4e0c4a0f26cc39ec5ba5a777affba02-3840x2160-ori_s_80_50_ori_q_80.webp",
+    "credit": "Delta Force / Level Infinite 官方 CDN 宣传素材；展示主题为描述性标签，非已核实皮肤名",
+    "layout": "poster"
+  },
+  {
+    "id": "neon-sticker",
+    "name": "霓虹贴纸主题",
+    "weapon": "枪械外观",
+    "collection": "武器外观",
+    "src": "./assets/showcase/neon-sticker.webp",
+    "width": 1000,
+    "height": 600,
+    "sourceUrl": "https://img.qieyou.com/article/20250516/70f747c35aad4efaba4786b276ac8763.jpg",
+    "sourcePage": "https://www.qieyou.com/content/120731",
+    "credit": "切游网《三角洲行动新武器外观上线 极速狂飙主题枪皮公开》配图；主题名为描述性标签",
+    "layout": "poster"
+  },
+  {
+    "id": "gold-flow",
+    "name": "流光枪械",
+    "weapon": "多款枪械外观展示",
+    "collection": "新武器外观",
+    "src": "./assets/showcase/gold-flow.webp",
+    "width": 1000,
+    "height": 600,
+    "sourceUrl": "https://img.qieyou.com/article/20250509/fbd36833bf5e712b817d251120788d3c.jpg",
+    "sourcePage": "https://www.qieyou.com/content/120731",
+    "credit": "切游网《三角洲行动新武器外观上线 极速狂飙主题枪皮公开》配图；名称为描述性标签",
+    "layout": "poster"
+  },
+  {
+    "id": "strife",
+    "name": "纷争主题",
+    "weapon": "多款枪械外观展示",
+    "collection": "新武器外观",
+    "src": "./assets/showcase/strife.webp",
+    "width": 1000,
+    "height": 600,
+    "sourceUrl": "https://img.qieyou.com/article/20250430/460bd60bdf6f50c4edfa2c04dcef8a94.jpg",
+    "sourcePage": "https://www.qieyou.com/content/118141",
+    "credit": "切游网《三角洲行动外观上新 趣味贴纸捆绑包内容一览》配图；名称为描述性标签",
+    "layout": "poster"
+  },
+  {
+    "id": "dawn-alert",
+    "name": "黎明警戒",
+    "weapon": "多款枪械外观展示",
+    "collection": "新武器外观",
+    "src": "./assets/showcase/dawn-alert.webp",
+    "width": 1000,
+    "height": 600,
+    "sourceUrl": "https://img.qieyou.com/article/20250516/70f747c35aad4efaba4786b276ac8763.jpg",
+    "sourcePage": "https://www.qieyou.com/content/120731",
+    "credit": "切游网《三角洲行动新武器外观上线 极速狂飙主题枪皮公开》配图；名称为描述性标签",
+    "layout": "poster"
+  }
+]

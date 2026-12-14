@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const MODES = ['烽火地带', '黑潮爆破', '高操控方案', '全面战场'];
+  const DEFAULT_MODE_ORDER = ['烽火地带', '黑潮爆破', '高操控方案', '全面战场'];
   const categoryCorrections = {
     'SVD': '射手步枪', 'Marlin杠杆步枪': '射手步枪', '杠杆式步枪': '射手步枪', '杠杆': '射手步枪'
   };
@@ -13,7 +13,8 @@
   };
   const modeTotals = new Map();
   const grid = document.getElementById('build-grid');
-  const modeFilter = document.getElementById('mode-filter');
+  const tableFilter = document.getElementById('table-filter');
+  const modeTabs = document.getElementById('mode-tabs');
   const searchInput = document.getElementById('search-input');
   const categoryFilter = document.getElementById('category-filter');
   const tierFilter = document.getElementById('tier-filter');
@@ -41,13 +42,22 @@
 
   let allBuilds = [];
   let weaponImages = {};
-  let mode = MODES[0];
+  let showcaseAssets = [];
+  let tables = [];
+  let tableId = '';
+  let mode = '';
   let searchQuery = '';
   let onlyFavorites = false;
   let favoriteGroups = new Set(readStored('delta-build-favorites', []));
   let selectedBuilds = new Map();
   let visibleGroups = new Map();
   let toastTimer;
+  let rotationTimer = null;
+  let rotationPaused = false;
+  let tableRequest = 0;
+  let tableLoaded = false;
+  let revealObserver;
+  let heroObserver;
 
   const categoryLabels = {
     '突击步枪': '突击步枪', '冲锋枪': '冲锋枪', '战斗步枪': '战斗步枪', '射手步枪': '射手步枪',
@@ -65,7 +75,7 @@
     return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  function groupKey(item) { return `${item.mode}::${item.weapon}`; }
+  function groupKey(item) { return `${tableId}::${item.mode}::${item.weapon}`; }
 
   function normalizeBuild(item) {
     return {
@@ -95,42 +105,167 @@
 
   function weaponCount(items) { return new Set(items.map(item => item.weapon)).size; }
 
+  function getModes() {
+    const available = [...new Set(allBuilds.map(build => build.mode))];
+    return [...DEFAULT_MODE_ORDER.filter(name => available.includes(name)), ...available.filter(name => !DEFAULT_MODE_ORDER.includes(name))];
+  }
+
   function updateStats() {
     document.getElementById('stat-builds').textContent = String(allBuilds.length).padStart(3, '0');
     document.getElementById('stat-weapons').textContent = String(weaponCount(allBuilds)).padStart(2, '0');
+    document.getElementById('stat-tables').textContent = String(tables.length).padStart(2, '0');
+  }
+
+  function renderTables() {
+    tableFilter.innerHTML = tables.map(table => `<option value="${escapeHtml(table.id)}">${escapeHtml(table.name)}</option>`).join('');
+    tableFilter.value = tableId;
   }
 
   function renderModes() {
-    modeFilter.innerHTML = MODES.map(name => {
+    const modes = getModes();
+    modeTabs.innerHTML = modes.map(name => {
       const count = modeTotals.get(name) || 0;
-      return `<option value="${escapeHtml(name)}">${escapeHtml(name)} · ${count} 套</option>`;
+      return `<button class="mode-tab" type="button" data-mode="${escapeHtml(name)}" aria-pressed="${mode === name}" aria-controls="build-grid"><span>${escapeHtml(name)}</span><small>${count}</small></button>`;
     }).join('');
-    modeFilter.value = mode;
+    modeTabs.hidden = modes.length < 2;
+  }
+
+  async function loadTable(id) {
+    const table = tables.find(item => item.id === id);
+    if (!table) return;
+    const request = ++tableRequest;
+    tableId = table.id;
+    tableFilter.value = table.id;
+    tableLoaded = false;
+    closeSelect();
+    allBuilds = [];
+    visibleGroups.clear();
+    modeTotals.clear();
+    modeTabs.hidden = true;
+    grid.replaceChildren();
+    grid.hidden = true;
+    emptyState.hidden = true;
+    document.getElementById('search-form').inert = true;
+    grid.setAttribute('aria-busy', 'true');
+    resultSummary.textContent = '正在载入所选数据表…';
+    try {
+      const response = await fetch(table.dataUrl);
+      if (!response.ok) throw new Error('改枪码表读取失败');
+      const data = await response.json();
+      if (request !== tableRequest) return;
+      if (!Array.isArray(data) || data.some(item => !item || ['id', 'weapon', 'code', 'mode'].some(key => typeof item[key] !== 'string' || !item[key].trim())) || new Set(data.map(item => item.id)).size !== data.length) throw new Error('数据表格式无效');
+      allBuilds = data.map(normalizeBuild);
+      tableLoaded = true;
+      const sourceLink = document.querySelector('.topbar .source-link');
+      if (sourceLink && table.sourceUrl) sourceLink.href = table.sourceUrl;
+      document.querySelectorAll('[data-source-link]').forEach(link => {
+        link.href = table.sourceUrl || table.dataUrl;
+      });
+      const modes = getModes();
+      for (const name of modes) modeTotals.set(name, allBuilds.filter(item => item.mode === name).length);
+      mode = modes.includes(mode) ? mode : modes[0] || '';
+      searchInput.value = '';
+      searchQuery = '';
+      onlyFavorites = false;
+      categoryFilter.value = 'all';
+      tierFilter.value = 'all';
+      updateStats();
+      renderModes();
+      render();
+    } catch (_) {
+      if (request !== tableRequest) return;
+      allBuilds = [];
+      updateStats();
+      grid.setAttribute('aria-busy', 'false');
+      emptyState.hidden = false;
+      resultSummary.textContent = '数据表载入失败';
+      emptyState.querySelector('h3').textContent = '数据表暂时无法载入';
+      emptyState.querySelector('p').textContent = '请重新选择数据表或刷新页面重试。';
+      document.getElementById('empty-reset').hidden = true;
+    } finally {
+      if (request === tableRequest) document.getElementById('search-form').inert = false;
+    }
   }
 
   function setupFeaturedDisplay() {
     const stage = document.querySelector('.hero-stage');
     const image = stage?.querySelector('.stage-weapon');
     const caption = document.getElementById('stage-caption');
-    if (!stage || !image || !caption || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const showcase = [
-      { name: 'K416', src: './assets/weapons/k416.webp' },
-      { name: 'RM277', src: './assets/weapons/rm277.webp' },
-      { name: 'M82', src: './assets/weapons/m82.webp' },
-      { name: '复合弓', src: './assets/weapons/compound-bow.webp' }
+    const progress = document.getElementById('stage-progress');
+    if (!stage || !image || !caption || !progress) return;
+    const fallback = [
+      { name: 'K416', weapon: 'K416', collection: 'TACTICAL PROFILE', src: './assets/weapons/k416.webp', layout: 'render' },
+      { name: 'RM277', weapon: 'RM277', collection: 'TACTICAL PROFILE', src: './assets/weapons/rm277.webp', layout: 'render' },
+      { name: 'M82', weapon: 'M82', collection: 'TACTICAL PROFILE', src: './assets/weapons/m82.webp', layout: 'render' },
+      { name: '复合弓', weapon: '复合弓', collection: 'TACTICAL PROFILE', src: './assets/weapons/compound-bow.webp', layout: 'render' }
     ];
+    const items = showcaseAssets.length ? showcaseAssets : fallback;
     let index = 0;
-    window.setInterval(() => {
-      index = (index + 1) % showcase.length;
+    let changeTimer;
+    let stageVisible = true;
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const pause = document.getElementById('stage-pause');
+    const pauseLabel = pause?.querySelector('span');
+    const paintSource = item => {
+      image.src = item.src;
+      image.alt = `${item.name || item.weapon || '枪械'} 枪械皮肤展示`;
+      image.dataset.layout = item.layout || 'render';
+      stage.setAttribute('aria-label', `${item.name || item.weapon || '枪械'} 皮肤展示`);
+      stage.dataset.layout = item.layout || 'render';
+      caption.textContent = [item.name || item.weapon, item.collection].filter(Boolean).join(' · ');
+      progress.querySelectorAll('button').forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
+      const source = document.getElementById('stage-source');
+      if (source) { source.href = item.sourceUrl || item.sourcePage || '#'; source.hidden = !(item.sourceUrl || item.sourcePage); }
+    };
+    const paint = next => {
+      clearTimeout(changeTimer);
+      index = (next + items.length) % items.length;
+      if (motionPreference.matches) { paintSource(items[index]); stage.classList.remove('is-changing'); return; }
+      const item = items[index];
       stage.classList.add('is-changing');
-      window.setTimeout(() => {
-        image.src = showcase[index].src;
-        image.alt = `${showcase[index].name} 游戏枪械渲染图`;
-        stage.setAttribute('aria-label', `${showcase[index].name} 枪械动态展示`);
-        caption.innerHTML = `${escapeHtml(showcase[index].name)} <i>·</i> SYSTEM READY`;
+      changeTimer = window.setTimeout(() => {
+        paintSource(item);
         stage.classList.remove('is-changing');
-      }, 240);
-    }, 5200);
+      }, 180);
+    };
+    progress.innerHTML = items.map((item, i) => `<button type="button" aria-label="展示 ${escapeHtml(item.name || item.weapon || `第 ${i + 1} 款`)}" aria-current="${i === 0 ? 'true' : 'false'}" data-showcase-index="${i}"></button>`).join('');
+    stage.querySelectorAll('[data-showcase-step]').forEach(button => button.addEventListener('click', () => paint(index + Number(button.dataset.showcaseStep))));
+    progress.addEventListener('click', event => {
+      const button = event.target.closest('[data-showcase-index]');
+      if (button) paint(Number(button.dataset.showcaseIndex));
+    });
+    paintSource(items[0]);
+    const rotate = () => {
+      clearInterval(rotationTimer);
+      rotationTimer = null;
+      const stopped = motionPreference.matches || rotationPaused || !stageVisible || document.hidden;
+      stage.classList.toggle('is-paused', stopped);
+      if (pause) pause.hidden = motionPreference.matches || items.length < 2;
+      if (!stopped && items.length > 1) rotationTimer = window.setInterval(() => paint(index + 1), 7200);
+    };
+    pause?.addEventListener('click', () => {
+      rotationPaused = !rotationPaused;
+      pause.setAttribute('aria-pressed', String(rotationPaused));
+      pause.setAttribute('aria-label', rotationPaused ? '继续自动展示' : '暂停自动展示');
+      pause.querySelector('svg').innerHTML = rotationPaused ? '<path d="M3 2v8l7-4z"/>' : '<path d="M3 2h2v8H3zm4 0h2v8H7z"/>';
+      if (pauseLabel) pauseLabel.textContent = rotationPaused ? '继续展示' : '暂停展示';
+      rotate();
+    });
+    heroObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+      stageVisible = entries.some(entry => entry.isIntersecting);
+      rotate();
+    }, { threshold: 0.15 }) : null;
+    heroObserver?.observe(stage);
+    rotate();
+    motionPreference.addEventListener?.('change', rotate);
+    document.addEventListener('visibilitychange', rotate);
+    stage.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || motionPreference.matches || image.dataset.layout === 'poster') return;
+      const rect = stage.getBoundingClientRect();
+      stage.style.setProperty('--parallax-x', `${((event.clientX - rect.left) / rect.width - .5) * 14}px`);
+      stage.style.setProperty('--parallax-y', `${((event.clientY - rect.top) / rect.height - .5) * 8}px`);
+    });
+    stage.addEventListener('pointerleave', () => { stage.style.setProperty('--parallax-x', '0px'); stage.style.setProperty('--parallax-y', '0px'); });
   }
 
   function fillSelects() {
@@ -222,6 +357,7 @@
     }
     const copy = card.querySelector('.copy-button');
     copy.dataset.copy = build.id;
+    resetCopyFeedback(copy);
     const code = card.querySelector('[data-code-box]');
     code.textContent = build.code;
     code.title = build.code;
@@ -293,7 +429,7 @@
 
   function persistFavorites() {
     try { localStorage.setItem('delta-build-favorites', JSON.stringify([...favoriteGroups])); } catch (_) { /* Private browsing may disable storage. */ }
-    document.getElementById('favorite-count').textContent = String(favoriteGroups.size);
+    document.getElementById('favorite-count').textContent = String([...favoriteGroups].filter(key => key.startsWith(`${tableId}::`)).length);
   }
 
   function updateSummary(groups, buildCount) {
@@ -310,9 +446,6 @@
     const category = categoryFilter.value;
     const tier = tierFilter.value;
     const modeGroups = makeGroups(allBuilds.filter(item => item.mode === mode));
-    const hasWeaponPrefix = query && modeGroups.some(group => normalizeSearch(group.weapon).startsWith(query));
-    const singleLetterPrefix = /^[a-z]$/i.test(query);
-    const prefixOnly = Boolean(query) && (hasWeaponPrefix || singleLetterPrefix);
     const groups = [];
 
     for (const group of modeGroups) {
@@ -325,19 +458,8 @@
       });
       if (!allowedBuilds.length) continue;
 
-      if (prefixOnly) {
-        if (!weapon.startsWith(query)) continue;
-        group.builds = allowedBuilds;
-      } else if (query) {
-        const nameMatch = weapon.includes(query);
-        const matchingBuilds = allowedBuilds.filter(item =>
-          normalizeSearch([item.weapon, item.style, item.category, item.tier, item.price, item.code].join(' ')).includes(query)
-        );
-        if (!nameMatch && !matchingBuilds.length) continue;
-        group.builds = nameMatch ? allowedBuilds : matchingBuilds;
-      } else {
-        group.builds = allowedBuilds;
-      }
+      if (query && !weapon.includes(query)) continue;
+      group.builds = allowedBuilds;
       groups.push(group);
     }
 
@@ -405,7 +527,7 @@
     return `<article class="build-card" data-group-card="${escapeHtml(group.key)}">
       ${weaponVisual(group)}
       <div class="card-top">
-        <div><div class="weapon-overline">${escapeHtml(group.category)} <span>· ${escapeHtml(modeDescriptions[mode])}</span></div><div class="card-title-line"><h3 class="weapon-name">${escapeHtml(group.weapon)}</h3></div></div>
+        <div><div class="weapon-overline">${escapeHtml(group.category)} <span>· ${escapeHtml(modeDescriptions[mode] || mode || '方案')}</span></div><div class="card-title-line"><h3 class="weapon-name">${escapeHtml(group.weapon)}</h3></div></div>
         <button class="favorite-button edge-control" type="button" data-favorite="${escapeHtml(group.key)}" aria-label="${saved ? '取消收藏' : '收藏'} ${escapeHtml(group.weapon)}" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></button>
       </div>
       <div class="card-body">
@@ -413,13 +535,16 @@
         ${optionSelect}
         <div class="detail-row"><div class="detail-info"><span class="detail-caption">改装风格</span><span class="detail-name" data-style-name>${escapeHtml(selected.style || '基础方案')}</span></div>${price}</div>
         <div class="code-wrap"><div class="code-heading"><span>改枪码 <span class="copy-hint">/ BUILD CODE</span></span><span class="copy-hint">完整代码</span></div><div class="code-box" data-code-box title="${escapeHtml(selected.code)}">${escapeHtml(selected.code)}</div></div>
-        <div class="card-actions"><button class="copy-button edge-control" type="button" data-copy="${escapeHtml(selected.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>复制改枪码</button></div>
+        <div class="card-actions"><button class="copy-button edge-control" type="button" data-copy="${escapeHtml(selected.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>复制改枪码</span></button></div>
       </div></article>`;
   }
 
   function render() {
     closeSelect();
-    if (!allBuilds.length) return;
+    if (!tableLoaded) return;
+    emptyState.querySelector('h3').textContent = '没有找到匹配方案';
+    emptyState.querySelector('p').textContent = '试试更短的枪械名称，或调整筛选条件。';
+    document.getElementById('empty-reset').hidden = false;
     fillSelects();
     const groups = getVisibleGroups();
     visibleGroups = new Map(groups.map(group => [group.key, group]));
@@ -437,18 +562,66 @@
         const template = document.createElement('template');
         template.innerHTML = getCardMarkup(group).trim();
         const columnIndex = estimatedHeights[0] <= estimatedHeights[1] ? 0 : 1;
-        columns[columnIndex].appendChild(template.content.firstElementChild);
+        const card = template.content.firstElementChild;
+        card.style.setProperty('--shine-delay', `${(index % 4) * -1.1}s`);
+        card.style.setProperty('--reveal-delay', `${(index % 4) * 65}ms`);
+        columns[columnIndex].appendChild(card);
         const build = group.builds[0];
         const styleLength = build?.style?.length || 0;
         const codeLength = build?.code?.length || 0;
         const codeLines = Math.ceil(codeLength / (innerWidth < 520 ? 34 : 64));
         estimatedHeights[columnIndex] += 390 + Math.min(32, group.weapon.length * 2) + Math.min(20, styleLength) + Math.min(16, group.builds.length * 1.5) + codeLines * 14;
       });
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in-view'); revealObserver.unobserve(entry.target); }
+    }), { rootMargin: '70px 0px' }) : null;
+    grid.querySelectorAll('.build-card').forEach(card => revealObserver ? revealObserver.observe(card) : card.classList.add('in-view'));
     grid.hidden = groups.length === 0;
     emptyState.hidden = groups.length > 0;
     grid.setAttribute('aria-busy', 'false');
     favoriteFilter.setAttribute('aria-pressed', String(onlyFavorites));
     persistFavorites();
+  }
+
+  const copyTimers = new WeakMap();
+  const copyIcon = '<rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>';
+
+  function resetCopyFeedback(button) {
+    clearTimeout(copyTimers.get(button));
+    button.classList.remove('is-copied', 'copy-error');
+    button.querySelector('span').textContent = '复制改枪码';
+    button.querySelector('svg').innerHTML = copyIcon;
+    button.closest('.build-card')?.classList.remove('copy-confirmed');
+  }
+
+  function copyFeedback(button) {
+    button.classList.remove('copy-error');
+    button.classList.add('is-copied');
+    const label = button.querySelector('span');
+    if (label) label.textContent = '已复制';
+    button.querySelector('svg').innerHTML = '<path d="m5 12 4 4L19 6"/>';
+    const card = button.closest('.build-card');
+    card?.classList.add('copy-confirmed');
+    const rect = button.getBoundingClientRect();
+    const burst = document.createElement('span');
+    burst.className = 'copy-burst';
+    burst.style.left = `${rect.left + rect.width / 2}px`;
+    burst.style.top = `${rect.top + rect.height / 2}px`;
+    for (let i = 0; i < 8; i++) {
+      const spark = document.createElement('i');
+      spark.className = 'copy-spark';
+      spark.style.setProperty('--angle', `${i * 45}deg`);
+      spark.style.setProperty('--distance', `${18 + (i % 2) * 8}px`);
+      burst.appendChild(spark);
+    }
+    document.body.appendChild(burst);
+    window.setTimeout(() => burst.remove(), 800);
+    clearTimeout(copyTimers.get(button));
+    copyTimers.set(button, window.setTimeout(() => {
+      if (!button.isConnected) return;
+      resetCopyFeedback(button);
+    }, 1500));
   }
 
   function toastMessage(text) {
@@ -458,20 +631,27 @@
     toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
   }
 
-  async function copyCode(build) {
+  async function copyCode(build, button) {
     if (!build) return;
     try {
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(build.code);
-      else {
+      let copied = false;
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(build.code); copied = true; } catch (_) { /* Try the browser's legacy copy path next. */ }
+      }
+      if (!copied) {
         const area = document.createElement('textarea');
         area.value = build.code;
         area.style.position = 'fixed'; area.style.opacity = '0';
-        document.body.appendChild(area); area.select();
-        const success = document.execCommand('copy'); area.remove();
-        if (!success) throw new Error('Clipboard unavailable');
+        document.body.appendChild(area);
+        try { area.select(); copied = document.execCommand('copy'); }
+        finally { area.remove(); }
       }
+      if (!copied) throw new Error('Clipboard unavailable');
       toastMessage(`${build.weapon} · ${build.style || '改枪码'} 已复制`);
+      if (button?.isConnected && button.dataset.copy === build.id) copyFeedback(button);
     } catch (_) {
+      button?.classList.add('copy-error');
+      window.setTimeout(() => button?.classList.remove('copy-error'), 900);
       toastMessage('复制失败，请选中代码后手动复制');
     }
   }
@@ -493,13 +673,19 @@
     render();
   }
 
-  modeFilter.addEventListener('change', () => {
-    mode = modeFilter.value;
+  modeTabs.addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (!button) return;
+    mode = button.dataset.mode;
     categoryFilter.value = 'all';
     tierFilter.value = 'all';
+    renderModes();
     render();
   });
 
+
+
+  tableFilter.addEventListener('change', () => loadTable(tableFilter.value));
 
   document.getElementById('search-form').addEventListener('submit', event => {
     event.preventDefault();
@@ -530,7 +716,7 @@
     const favorite = event.target.closest('[data-favorite]');
     if (favorite) { toggleFavorite(favorite.dataset.favorite); return; }
     const copy = event.target.closest('[data-copy]');
-    if (copy) { copyCode(allBuilds.find(item => item.id === copy.dataset.copy)); return; }
+    if (copy) { copyCode(allBuilds.find(item => item.id === copy.dataset.copy), copy); return; }
   });
 
   document.addEventListener('keydown', event => {
@@ -568,24 +754,27 @@
     }
   });
 
-  setupFeaturedDisplay();
-  buildCategories();
-
-  Promise.all([
-    fetch('./data/builds.json').then(response => { if (!response.ok) throw new Error('方案数据读取失败'); return response.json(); }),
-    fetch('./data/weapon-assets.json').then(response => response.ok ? response.json() : {}).catch(() => ({}))
-  ])
-    .then(([data, images]) => {
-      allBuilds = data.map(normalizeBuild);
-      weaponImages = images;
-      for (const name of MODES) modeTotals.set(name, allBuilds.filter(item => item.mode === name).length);
-      updateStats();
-      renderModes();
-      render();
-    })
-    .catch(() => {
+  async function initialize() {
+    buildCategories();
+    try {
+      [tables, weaponImages, showcaseAssets] = await Promise.all([
+        fetch('./data/tables.json').then(response => { if (!response.ok) throw new Error('数据表目录读取失败'); return response.json(); }),
+        fetch('./data/weapon-assets.json').then(response => response.ok ? response.json() : {}).catch(() => ({})),
+        fetch('./data/showcase.json').then(response => response.ok ? response.json() : []).catch(() => [])
+      ]);
+      if (!tables.length) throw new Error('没有可用数据表');
+      favoriteGroups = new Set([...favoriteGroups].map(key => DEFAULT_MODE_ORDER.some(name => key.startsWith(`${name}::`)) ? `${tables[0].id}::${key}` : key));
+      renderTables();
+      setupFeaturedDisplay();
+      await loadTable(tables[0]?.id);
+    } catch (_) {
       grid.setAttribute('aria-busy', 'false');
       emptyState.hidden = false;
-      emptyState.innerHTML = '<span class="empty-cross" aria-hidden="true">!</span><h3>方案数据没有加载</h3><p>请在项目目录启动本地网页服务后重新打开。可运行 <code>python3 -m http.server 8000</code>，再访问 <code>http://localhost:8000</code>。</p>';
-    });
+      resultSummary.textContent = '数据表载入失败';
+      emptyState.querySelector('h3').textContent = '暂时无法载入方案';
+      emptyState.querySelector('p').textContent = '请刷新页面，或检查本地网页服务是否正常运行。';
+    }
+  }
+
+  initialize();
 })();
