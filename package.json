@@ -1,0 +1,7 @@
+{
+  "name": "ikiviy-gallery",
+  "private": true,
+  "description": "Optional anonymous Chrome reader for publicly copyable KDocs sheets and local UI regression tests",
+  "scripts": { "test:ui": "node tests/test_ui.cjs" },
+  "dependencies": { "playwright-core": "1.58.2" }
+}

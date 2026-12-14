@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111112">
   <meta name="description" content="IKIVIY 三角洲最全改枪码，按枪械、评级和作战分类检索改装方案。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101114'/%3E%3Cpath d='M6 11h14l3 3h4v4h-5l-3-2H6zm8 7 2 8h2l1-8' fill='none' stroke='%23f04a63' stroke-width='2'/%3E%3C/svg%3E">
   <title>IKIVIY 三角洲最全改枪码 · 实时更新</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./showcase.css">
   <link rel="stylesheet" href="./design-polish.css">
-  <link rel="stylesheet" href="./spotlight.css">
+  <script defer src="./star-border.js"></script>
   <script defer src="./app.js"></script>
 </head>
 <body>
@@ -19,7 +20,7 @@
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8m2-7v4m-8-2v2"/></svg></span>
       <span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span>
     </a>
-      <div class="topbar-right"><span class="edition-label">改枪码与枪械图鉴</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg><span>深色</span></button><button class="source-link source-picker-trigger" id="source-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false"><span id="source-picker-label">方案来源</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button></div>
+      <div class="topbar-right"><span class="edition-label">改枪码与枪械图鉴</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg><span>深色</span></button><button class="source-picker-trigger" id="source-picker-trigger" type="button" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span id="source-picker-label">方案来源</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button></div>
   </header>
 
   <main id="top">
@@ -29,7 +30,6 @@
         <div class="hero-counts" aria-label="图鉴收录统计">
           <span class="count-item"><strong id="stat-builds">—</strong><small>套方案</small></span>
           <span class="count-item"><strong id="stat-weapons">—</strong><small>把枪械</small></span>
-          <span class="count-item"><strong id="stat-tables">01</strong><small>张表</small></span>
         </div>
         <label class="table-picker">
           <span class="visually-hidden">选择改枪码数据表</span>
@@ -39,8 +39,6 @@
       </div>
       <div class="hero-stage" aria-label="枪械皮肤动态展示">
         <div class="stage-grid" aria-hidden="true"></div>
-        <div class="stage-light stage-light-one" aria-hidden="true"></div><div class="stage-light stage-light-two" aria-hidden="true"></div>
-        <div class="stage-ring stage-ring-one" aria-hidden="true"></div><div class="stage-ring stage-ring-two" aria-hidden="true"></div>
         <span class="stage-cross stage-cross-a" aria-hidden="true"></span><span class="stage-cross stage-cross-b" aria-hidden="true"></span>
         <span class="stage-label stage-label-top">IKIVIY <i>·</i> DIGITAL ARMORY</span>
         <button class="stage-pause" id="stage-pause" type="button" aria-pressed="false" aria-label="暂停自动展示"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zm4 0h2v8H7z"/></svg><span>暂停展示</span></button>
@@ -48,7 +46,7 @@
         <div class="stage-scanline" aria-hidden="true"></div>
         <div class="stage-copy">
           <span class="stage-caption" id="stage-caption">青瓷主题 · 官方枪械外观展示</span>
-          <h1 id="hero-title">三角洲改枪码图鉴</h1>
+          <h1 id="hero-title" class="stage-tech-title">三角洲改枪码图鉴</h1>
           <p>实战方案 · 枪械档案 · 一键复制</p>
         </div>
         <button class="stage-arrow stage-arrow-prev" type="button" data-showcase-step="-1" aria-label="上一款枪械"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
@@ -61,7 +59,18 @@
     <section id="armory" class="armory-section" aria-labelledby="armory-title">
       <div class="section-heading">
         <div><p class="eyebrow"><span class="eyebrow-mark"></span> WEAPON LIBRARY</p><h2 id="armory-title">改装方案</h2></div>
-        <span class="section-side-note">按枪械浏览 · 筛选后复制</span>
+        <div class="section-heading-tools">
+          <span class="section-side-note">按枪械浏览 · 筛选后复制</span>
+          <details class="import-panel">
+            <summary>添加表格</summary>
+            <form id="import-form">
+              <label for="import-url">公开表格链接 · 腾讯文档或金山文档</label>
+              <input id="import-url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="粘贴分享链接…" required>
+              <button type="submit">读取并添加</button>
+              <p id="import-status" role="status" aria-live="polite"></p>
+            </form>
+          </details>
+        </div>
       </div>
       <nav class="mode-tabs" id="mode-tabs" aria-label="改枪方案分类" hidden></nav>
 
@@ -69,7 +78,7 @@
         <form id="search-form" class="search-box" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
           <label class="visually-hidden" for="search-input">搜索枪械名称</label>
-          <input class="search-input" id="search-input" type="search" enterkeyhint="search" placeholder="搜索枪械名称，如 M4、MP5" autocomplete="off">
+          <input class="search-input" id="search-input" name="search" type="search" spellcheck="false" enterkeyhint="search" placeholder="搜索枪械名称，如 M4、MP5" autocomplete="off">
           <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索">×</button>
           <button class="search-submit edge-control" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>搜索</span></button>
         </form>
@@ -90,7 +99,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8"/></svg></span><span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span></a><div class="footer-right"><span>方案源自公开分享表格</span><a href="https://fpsmeta.gg/delta-force-meta" target="_blank" rel="noreferrer">枪械图像：FPSMeta ↗</a><a href="https://delta-force-builds.onrender.com/" target="_blank" rel="noreferrer">图片来源：Delta Force Builds ↗</a><a href="./data/showcase.json" target="_blank" rel="noreferrer">皮肤图来源 ↗</a><a href="https://www.dfgqm.com/en/weapons" target="_blank" rel="noreferrer">图片来源：DFGQM ↗</a><a href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始改枪码 ↗</a></div></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8"/></svg></span><span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span></a><div class="footer-right"><span>方案源自公开分享表格</span><a href="https://fpsmeta.gg/delta-force-meta" target="_blank" rel="noreferrer">枪械图像：FPSMeta ↗</a><a href="https://delta-force-builds.onrender.com/" target="_blank" rel="noreferrer">图片来源：Delta Force Builds ↗</a><a href="./data/showcase.json" target="_blank" rel="noreferrer">皮肤图来源 ↗</a><a href="https://www.dfgqm.com/en/weapons" target="_blank" rel="noreferrer">图片来源：DFGQM ↗</a><a data-source-link href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始改枪码 ↗</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

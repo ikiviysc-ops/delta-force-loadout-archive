@@ -24,30 +24,48 @@
   const emptyState = document.getElementById('empty-state');
   const toast = document.getElementById('toast');
 
+  const API_BASE = location.port === '4173' ? `${location.protocol}//${location.hostname}:4174` : location.origin;
+  const apiUrl = path => new URL(path, API_BASE).href;
   const selectLabels = new Map([
+    [tableFilter, document.getElementById('source-picker-label')],
     [categoryFilter, document.querySelector('#category-select-wrap [data-current]')],
     [tierFilter, document.querySelector('#tier-select-wrap [data-current]')]
   ]);
-  const selectWrappers = new Map([
-    [categoryFilter, document.getElementById('category-select-wrap')],
-    [tierFilter, document.getElementById('tier-select-wrap')]
+  const selectTriggers = new Map([
+    [tableFilter, sourcePicker],
+    [categoryFilter, document.querySelector('#category-select-wrap .custom-select-trigger')],
+    [tierFilter, document.querySelector('#tier-select-wrap .custom-select-trigger')]
   ]);
-  let themeChoice = localStorage.getItem('ikiviy-theme') || 'system';
+  const importPanel = document.querySelector('.import-panel');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const coarsePointer = matchMedia('(pointer: coarse)');
+  const syncPageMotion = () => document.documentElement.classList.toggle('page-hidden', document.hidden);
+  syncPageMotion();
+  document.addEventListener('visibilitychange', syncPageMotion);
+  let themeChoice = readStored('ikiviy-theme-choice', 'system');
 
   function applyTheme(choice = themeChoice) {
     themeChoice = choice;
-    document.documentElement.dataset.theme = choice;
+    document.documentElement.dataset.theme = choice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : choice;
     const button = document.getElementById('theme-toggle');
     const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-    button?.setAttribute('aria-pressed', String(choice !== 'system'));
-    if (button) button.querySelector('span').textContent = choice === 'system' ? '系统' : dark ? '深色' : '浅色';
-    try { localStorage.setItem('ikiviy-theme', choice); } catch (_) { /* storage may be unavailable */ }
+    button?.setAttribute('aria-pressed', String(dark));
+    button?.setAttribute('aria-label', dark ? '切换至浅色主题' : '切换至深色主题');
+    document.querySelector('meta[name="theme-color"]').content = dark ? '#101114' : '#f5f5f6';
+    if (button) {
+      button.querySelector('span').textContent = choice === 'system' ? '系统' : dark ? '深色' : '浅色';
+      button.querySelector('svg').innerHTML = dark
+        ? '<path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/>'
+        : '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>';
+    }
+    try { localStorage.setItem('ikiviy-theme-choice', JSON.stringify(choice)); } catch (_) { /* storage may be unavailable */ }
   }
 
   document.getElementById('theme-toggle')?.addEventListener('click', () => {
     applyTheme(themeChoice === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark') : themeChoice === 'dark' ? 'light' : 'dark');
   });
   applyTheme();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (themeChoice === 'system') applyTheme(); });
 
   const selectPopover = document.createElement('div');
   selectPopover.id = 'select-popover';
@@ -73,8 +91,10 @@
   let rotationTimer = null;
   let rotationPaused = false;
   let tableRequest = 0;
+  const favoriteRemovalTimers = new Map();
   let tableLoaded = false;
   let revealObserver;
+  let cardMotionObserver;
   let heroObserver;
 
   const categoryLabels = {
@@ -131,12 +151,12 @@
   function updateStats() {
     document.getElementById('stat-builds').textContent = String(allBuilds.length).padStart(3, '0');
     document.getElementById('stat-weapons').textContent = String(weaponCount(allBuilds)).padStart(2, '0');
-    document.getElementById('stat-tables').textContent = String(tables.length).padStart(2, '0');
   }
 
   function renderTables() {
     tableFilter.innerHTML = tables.map(table => `<option value="${escapeHtml(table.id)}">${escapeHtml(table.name)}</option>`).join('');
     tableFilter.value = tableId;
+    syncSelectLabel(tableFilter);
   }
 
   function renderModes() {
@@ -154,13 +174,14 @@
     const request = ++tableRequest;
     tableId = table.id;
     tableFilter.value = table.id;
+    syncSelectLabel(tableFilter);
     tableLoaded = false;
     closeSelect();
     allBuilds = [];
     visibleGroups.clear();
     modeTotals.clear();
     modeTabs.hidden = true;
-    grid.replaceChildren();
+    clearGrid();
     grid.hidden = true;
     emptyState.hidden = true;
     document.getElementById('search-form').inert = true;
@@ -169,13 +190,12 @@
     try {
       const response = await fetch(table.dataUrl);
       if (!response.ok) throw new Error('改枪码表读取失败');
-      const data = await response.json();
+      const payload = await response.json();
+      const data = Array.isArray(payload) ? payload : payload.builds;
       if (request !== tableRequest) return;
       if (!Array.isArray(data) || data.some(item => !item || ['id', 'weapon', 'code', 'mode'].some(key => typeof item[key] !== 'string' || !item[key].trim())) || new Set(data.map(item => item.id)).size !== data.length) throw new Error('数据表格式无效');
       allBuilds = data.map(normalizeBuild);
       tableLoaded = true;
-      const sourceLink = document.querySelector('.topbar .source-link');
-      if (sourceLink && table.sourceUrl) sourceLink.href = table.sourceUrl;
       document.querySelectorAll('[data-source-link]').forEach(link => {
         link.href = table.sourceUrl || table.dataUrl;
       });
@@ -221,7 +241,6 @@
     let index = 0;
     let changeTimer;
     let stageVisible = true;
-    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const pause = document.getElementById('stage-pause');
     const pauseLabel = pause?.querySelector('span');
     const paintSource = item => {
@@ -233,7 +252,11 @@
       caption.textContent = [item.name || item.weapon, item.collection].filter(Boolean).join(' · ');
       progress.querySelectorAll('button').forEach((dot, i) => dot.setAttribute('aria-current', i === index ? 'true' : 'false'));
       const source = document.getElementById('stage-source');
-      if (source) { source.href = item.sourceUrl || item.sourcePage || '#'; source.hidden = !(item.sourceUrl || item.sourcePage); }
+      if (source) {
+        source.href = item.sourceUrl || item.sourcePage || '#';
+        source.hidden = !(item.sourceUrl || item.sourcePage);
+        source.textContent = item.id?.startsWith('official-') ? '官方皮肤素材 ↗' : '皮肤素材来源 ↗';
+      }
     };
     const paint = next => {
       clearTimeout(changeTimer);
@@ -256,9 +279,9 @@
     const rotate = () => {
       clearInterval(rotationTimer);
       rotationTimer = null;
-      const stopped = motionPreference.matches || rotationPaused || !stageVisible || document.hidden;
+      const stopped = motionPreference.matches || coarsePointer.matches || rotationPaused || !stageVisible || document.hidden;
       stage.classList.toggle('is-paused', stopped);
-      if (pause) pause.hidden = motionPreference.matches || items.length < 2;
+      if (pause) pause.hidden = motionPreference.matches || coarsePointer.matches || items.length < 2;
       if (!stopped && items.length > 1) rotationTimer = window.setInterval(() => paint(index + 1), 7200);
     };
     pause?.addEventListener('click', () => {
@@ -276,6 +299,7 @@
     heroObserver?.observe(stage);
     rotate();
     motionPreference.addEventListener?.('change', rotate);
+    coarsePointer.addEventListener?.('change', rotate);
     document.addEventListener('visibilitychange', rotate);
     stage.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || motionPreference.matches || image.dataset.layout === 'poster') return;
@@ -302,14 +326,19 @@
   }
 
   function syncSelectLabel(select) {
+    if (select === tableFilter) {
+      const label = document.getElementById('source-picker-label');
+      if (label) label.textContent = select.selectedOptions[0]?.textContent || '方案来源';
+      return;
+    }
     const label = selectLabels.get(select);
     if (label) label.textContent = select.selectedOptions[0]?.textContent || '';
   }
 
+  function currentTrigger() { return activeVariant?.trigger || selectTriggers.get(activeSelect); }
+
   function closeSelect() {
-    if (!activeSelect && !activeVariant) return;
-    const trigger = activeVariant?.trigger || (activeSelect && selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger'));
-    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    currentTrigger()?.setAttribute('aria-expanded', 'false');
     selectPopover.hidden = true;
     activeSelect = null;
     activeVariant = null;
@@ -320,14 +349,15 @@
     const viewportWidth = document.documentElement.clientWidth;
     const viewportTop = window.visualViewport?.offsetTop || 0;
     const viewportHeight = window.visualViewport?.height || innerHeight;
-    const width = Math.min(Math.max(rect.width, 164), viewportWidth - 24);
+    const width = Math.min(Math.max(rect.width, trigger === sourcePicker ? 254 : 176), viewportWidth - 24);
     selectPopover.style.width = `${width}px`;
     selectPopover.style.left = `${Math.max(12, Math.min(rect.left, viewportWidth - width - 12))}px`;
     const maxHeight = Math.min(320, viewportHeight - 24);
     selectPopover.style.maxHeight = `${maxHeight}px`;
     const menuHeight = Math.min(selectPopover.scrollHeight + 2, maxHeight);
     const below = viewportTop + viewportHeight - rect.bottom - 19;
-    const above = rect.top - viewportTop - 19;
+    const headerBottom = document.querySelector('.topbar').getBoundingClientRect().bottom;
+    const above = rect.top - Math.max(viewportTop, headerBottom) - 19;
     const openBelow = below >= menuHeight || below >= above;
     const height = Math.max(40, Math.min(menuHeight, openBelow ? below : above));
     selectPopover.style.maxHeight = `${height}px`;
@@ -335,13 +365,16 @@
   }
 
   function openSelect(select, trigger) {
-    if (activeSelect === select) { closeSelect(); return; }
-    const wrapper = selectWrappers.get(select);
-    if (!wrapper) return;
-    if (activeSelect || activeVariant) closeSelect();
+    if (activeSelect === select && !selectPopover.hidden) {
+      closeSelect();
+      return;
+    }
+    if (!select.options.length) return;
+    importPanel.open = false;
+    closeSelect();
     activeSelect = select;
     trigger.setAttribute('aria-expanded', 'true');
-    selectPopover.setAttribute('aria-label', selectWrappers.get(select)?.querySelector('.select-caption')?.textContent || '筛选');
+    selectPopover.setAttribute('aria-label', select === tableFilter ? '选择方案来源' : trigger.querySelector('.select-caption').textContent);
     selectPopover.innerHTML = [...select.options].map(option =>
       `<button class="custom-select-option" type="button" role="option" data-value="${escapeHtml(option.value)}" aria-selected="${option.value === select.value}"><span>${escapeHtml(option.textContent)}</span>${option.value === select.value ? '<span class="option-check" aria-hidden="true">✓</span>' : ''}</button>`
     ).join('');
@@ -352,7 +385,8 @@
   function openVariant(trigger) {
     const groupKey = trigger.dataset.group;
     if (activeVariant?.groupKey === groupKey) { closeSelect(); return; }
-    if (activeSelect || activeVariant) closeSelect();
+    importPanel.open = false;
+    closeSelect();
     activeVariant = { groupKey, trigger, card: trigger.closest('.build-card') };
     trigger.setAttribute('aria-expanded', 'true');
     selectPopover.setAttribute('aria-label', `${activeVariant.card.querySelector('.weapon-name').textContent} 的改装方案`);
@@ -403,8 +437,7 @@
   }
 
   function buildCategories() {
-    document.querySelectorAll('.custom-select-trigger[data-select]').forEach(trigger => {
-      const select = trigger.dataset.select === 'category' ? categoryFilter : tierFilter;
+    selectTriggers.forEach((trigger, select) => {
       trigger.addEventListener('click', event => {
         event.preventDefault();
         openSelect(select, trigger);
@@ -422,26 +455,31 @@
         return;
       }
       if (!activeSelect) return;
-      const trigger = selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger');
-      activeSelect.value = option.dataset.value;
-      syncSelectLabel(activeSelect);
+      const trigger = currentTrigger();
+      const selection = activeSelect;
+      selection.value = option.dataset.value;
+      syncSelectLabel(selection);
       closeSelect();
-      render();
+      if (selection === tableFilter) loadTable(selection.value);
+      else render();
       trigger?.focus({ preventScroll: true });
     });
     document.addEventListener('pointerdown', event => {
-      if ((!activeSelect && !activeVariant) || selectPopover.contains(event.target)) return;
-      if (activeVariant?.trigger === event.target || activeVariant?.trigger.contains(event.target)) return;
-      if (activeSelect && selectWrappers.get(activeSelect)?.contains(event.target)) return;
+      if (importPanel.open && !importPanel.contains(event.target)) importPanel.open = false;
+      if (selectPopover.hidden || selectPopover.contains(event.target) || currentTrigger()?.contains(event.target)) return;
       closeSelect();
     });
+    document.addEventListener('focusin', event => {
+      if (!selectPopover.hidden && !selectPopover.contains(event.target) && !currentTrigger()?.contains(event.target)) closeSelect();
+    });
+    importPanel.addEventListener('toggle', () => { if (importPanel.open) closeSelect(); });
     window.addEventListener('resize', closeSelect, { passive: true });
     window.addEventListener('scroll', event => {
-      const trigger = activeVariant?.trigger || (activeSelect && selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger'));
-      if (!trigger || event.target === selectPopover) return;
-      const rect = trigger.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > innerHeight) { closeSelect(); return; }
-      placePopover(trigger);
+      const scrollTrigger = currentTrigger();
+      if (!scrollTrigger || event.target === selectPopover) return;
+      const rect = scrollTrigger.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight || (scrollTrigger !== sourcePicker && rect.bottom <= document.querySelector('.topbar').getBoundingClientRect().bottom)) { closeSelect(); return; }
+      placePopover(scrollTrigger);
     }, { passive: true, capture: true });
   }
 
@@ -452,7 +490,7 @@
 
   function updateSummary(groups, buildCount) {
     const favText = onlyFavorites ? ' · 收藏' : '';
-    resultSummary.innerHTML = `显示 <strong>${groups}</strong> 把枪械 <span class="result-muted">/ ${buildCount} 套方案${favText}</span>`;
+    resultSummary.innerHTML = `显示 <strong class="result-number">${groups}</strong> 把枪械 <span class="result-muted">/ <strong class="result-number">${buildCount}</strong> 套方案${favText}</span>`;
   }
 
   function normalizeSearch(value) { return String(value || '').toLocaleLowerCase().trim(); }
@@ -539,22 +577,31 @@
     const saved = favoriteGroups.has(group.key);
     const hasMultiple = group.builds.length > 1;
     const optionSelect = hasMultiple
-      ? `<label class="variant-label">选择改装配置 <span>· ${group.builds.length} 套</span></label><div class="variant-select-wrap"><button class="variant-select variant-trigger edge-control" type="button" data-group="${escapeHtml(group.key)}" data-selected="${escapeHtml(selected.id)}" aria-haspopup="listbox" aria-expanded="false"><span class="variant-current">${escapeHtml(buildLabel(selected))}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button></div>`
+      ? `<label class="variant-label">选择改装配置 <span>· ${group.builds.length} 套</span></label><div class="variant-select-wrap"><button class="variant-select variant-trigger edge-control" type="button" data-group="${escapeHtml(group.key)}" data-selected="${escapeHtml(selected.id)}" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="variant-current">${escapeHtml(buildLabel(selected))}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button></div>`
       : `<p class="variant-label">当前改装方案</p><div class="variant-select-wrap"><div class="variant-select single-variant">${escapeHtml(selected.style || '基础方案')}</div></div>`;
     const price = selected.price ? `<div class="price-value">${escapeHtml(selected.price)}<span class="price-label">改装成本</span></div>` : '';
-    return `<article class="build-card" data-group-card="${escapeHtml(group.key)}">
+    return `<article class="build-card${saved ? ' is-favorite' : ''}" data-group-card="${escapeHtml(group.key)}">
       ${weaponVisual(group)}
       <div class="card-top">
         <div><div class="weapon-overline">${escapeHtml(group.category)} <span>· ${escapeHtml(modeDescriptions[mode] || mode || '方案')}</span></div><div class="card-title-line"><h3 class="weapon-name">${escapeHtml(group.weapon)}</h3></div></div>
         <button class="favorite-button edge-control" type="button" data-favorite="${escapeHtml(group.key)}" aria-label="${saved ? '取消收藏' : '收藏'} ${escapeHtml(group.weapon)}" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></button>
       </div>
       <div class="card-body">
-        <div class="card-meta"><span class="pill tier${selected.tier ? '' : ' is-unrated'}">${escapeHtml(selected.tier || '未评级')}</span><span class="pill category">${escapeHtml(group.category)}</span><span class="pill">${group.builds.length} 个方案</span></div>
+        <div class="card-meta"><span class="pill tier${selected.tier ? '' : ' is-unrated'}">${escapeHtml(selected.tier || '未评级')}</span><span class="pill category">${escapeHtml(group.category)}</span><span class="pill"><b class="card-total">${group.builds.length}</b> 个方案</span></div>
         ${optionSelect}
         <div class="detail-row"><div class="detail-info"><span class="detail-caption">改装风格</span><span class="detail-name" data-style-name>${escapeHtml(selected.style || '基础方案')}</span></div>${price}</div>
-        <div class="code-wrap"><div class="code-heading"><span>改枪码 <span class="copy-hint">/ BUILD CODE</span></span><span class="copy-hint">完整代码</span></div><div class="code-box" data-code-box title="${escapeHtml(selected.code)}">${escapeHtml(selected.code)}</div></div>
+        <div class="code-wrap"><div class="code-heading"><span>改枪码 <span class="copy-hint">/ BUILD CODE</span></span><span class="copy-hint">完整代码</span></div><div class="code-box" translate="no" data-code-box title="${escapeHtml(selected.code)}">${escapeHtml(selected.code)}</div></div>
         <div class="card-actions"><button class="copy-button edge-control" type="button" data-copy="${escapeHtml(selected.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg><span>复制改枪码</span></button></div>
       </div></article>`;
+  }
+
+  function clearGrid() {
+    favoriteRemovalTimers.forEach(timer => clearTimeout(timer));
+    favoriteRemovalTimers.clear();
+    revealObserver?.disconnect();
+    cardMotionObserver?.disconnect();
+    starBorder.reset();
+    grid.replaceChildren();
   }
 
   function render() {
@@ -568,7 +615,7 @@
     visibleGroups = new Map(groups.map(group => [group.key, group]));
     const buildCount = groups.reduce((sum, group) => sum + group.builds.length, 0);
     updateSummary(groups.length, buildCount);
-    grid.replaceChildren();
+    clearGrid();
     const columns = [document.createElement('div'), document.createElement('div')];
     columns.forEach((column, index) => {
       column.className = 'masonry-column';
@@ -590,11 +637,17 @@
         const codeLines = Math.ceil(codeLength / (innerWidth < 520 ? 34 : 64));
         estimatedHeights[columnIndex] += 390 + Math.min(32, group.weapon.length * 2) + Math.min(20, styleLength) + Math.min(16, group.builds.length * 1.5) + codeLines * 14;
       });
-    if (revealObserver) revealObserver.disconnect();
-    revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('in-view'); revealObserver.unobserve(entry.target); }
+    revealObserver = 'IntersectionObserver' in window ? new IntersectionObserver((entries, observer) => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('in-view'); observer.unobserve(entry.target); }
     }), { rootMargin: '70px 0px' }) : null;
-    grid.querySelectorAll('.build-card').forEach(card => revealObserver ? revealObserver.observe(card) : card.classList.add('in-view'));
+    cardMotionObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => entries.forEach(entry => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    }), { rootMargin: '40px 0px' }) : null;
+    grid.querySelectorAll('.build-card').forEach(card => {
+      if (revealObserver) revealObserver.observe(card); else card.classList.add('in-view');
+      if (cardMotionObserver) cardMotionObserver.observe(card); else card.classList.add('is-visible');
+      starBorder.observe(card.querySelector('.copy-button'));
+    });
     grid.hidden = groups.length === 0;
     emptyState.hidden = groups.length > 0;
     grid.setAttribute('aria-busy', 'false');
@@ -621,20 +674,6 @@
     button.querySelector('svg').innerHTML = '<path d="m5 12 4 4L19 6"/>';
     const card = button.closest('.build-card');
     card?.classList.add('copy-confirmed');
-    const rect = button.getBoundingClientRect();
-    const burst = document.createElement('span');
-    burst.className = 'copy-burst';
-    burst.style.left = `${rect.left + rect.width / 2}px`;
-    burst.style.top = `${rect.top + rect.height / 2}px`;
-    for (let i = 0; i < 8; i++) {
-      const spark = document.createElement('i');
-      spark.className = 'copy-spark';
-      spark.style.setProperty('--angle', `${i * 45}deg`);
-      spark.style.setProperty('--distance', `${18 + (i % 2) * 8}px`);
-      burst.appendChild(spark);
-    }
-    document.body.appendChild(burst);
-    window.setTimeout(() => burst.remove(), 800);
     clearTimeout(copyTimers.get(button));
     copyTimers.set(button, window.setTimeout(() => {
       if (!button.isConnected) return;
@@ -674,9 +713,53 @@
     }
   }
 
-  function toggleFavorite(key) {
-    favoriteGroups.has(key) ? favoriteGroups.delete(key) : favoriteGroups.add(key);
-    render();
+  function toggleFavorite(button) {
+    const key = button.dataset.favorite;
+    const card = button.closest('.build-card');
+    const nowFavorite = !favoriteGroups.has(key);
+    if (nowFavorite) favoriteGroups.add(key); else favoriteGroups.delete(key);
+    const pending = favoriteRemovalTimers.get(key);
+    if (pending) { clearTimeout(pending); favoriteRemovalTimers.delete(key); }
+    card.classList.remove('favorite-removing');
+    card.classList.toggle('is-favorite', nowFavorite);
+    button.setAttribute('aria-pressed', String(nowFavorite));
+    button.title = nowFavorite ? '取消收藏' : '收藏';
+    button.setAttribute('aria-label', `${button.title} ${card.querySelector('.weapon-name').textContent}`);
+    persistFavorites();
+    if (!onlyFavorites) return;
+    if (!nowFavorite) {
+      card.classList.add('favorite-removing');
+      favoriteRemovalTimers.set(key, window.setTimeout(() => {
+        favoriteRemovalTimers.delete(key);
+        if (favoriteGroups.has(key)) { card.classList.remove('favorite-removing'); return; }
+        if (!card.isConnected || !onlyFavorites) return;
+        if (card.contains(document.activeElement)) favoriteFilter.focus({ preventScroll: true });
+        revealObserver?.unobserve(card);
+        cardMotionObserver?.unobserve(card);
+        starBorder.remove(card.querySelector('.copy-button'));
+        visibleGroups.delete(key);
+        card.remove();
+        const remaining = grid.querySelectorAll('.build-card').length;
+        if (remaining && !grid.firstElementChild.childElementCount) grid.firstElementChild.append(...grid.lastElementChild.children);
+        grid.hidden = remaining === 0;
+        emptyState.hidden = remaining !== 0;
+        const groups = getVisibleGroups();
+        updateSummary(groups.length, groups.reduce((sum, group) => sum + group.builds.length, 0));
+        if (!remaining) {
+          emptyState.querySelector('h3').textContent = '还没有收藏方案';
+          emptyState.querySelector('p').textContent = '点击枪械卡片上的星标即可加入收藏。';
+          document.getElementById('empty-reset').hidden = false;
+        }
+        if (remaining) {
+          const revealColumn = grid.querySelector('.masonry-column:empty');
+          const otherColumn = [...grid.querySelectorAll('.masonry-column')].find(column => column !== revealColumn);
+          if (revealColumn && otherColumn) {
+            const target = [...otherColumn.children].pop();
+            if (target) revealColumn.append(target);
+          }
+        }
+      }, motionPreference.matches ? 0 : 190));
+    }
   }
 
   function resetFilters() {
@@ -699,25 +782,6 @@
     tierFilter.value = 'all';
     renderModes();
     render();
-  });
-
-
-
-  sourcePicker?.addEventListener('click', () => {
-    const options = tables.map(table => `<button class="custom-select-option" role="option" type="button" data-table="${escapeHtml(table.id)}" aria-selected="${table.id === tableId}"><span>${escapeHtml(table.name)}</span>${table.id === tableId ? '<span class="option-check">✓</span>' : ''}</button>`).join('');
-    selectPopover.innerHTML = options;
-    selectPopover.setAttribute('aria-label', '选择方案来源');
-    selectPopover.hidden = false;
-    sourcePicker.setAttribute('aria-expanded', 'true');
-    placePopover(sourcePicker);
-  });
-
-  selectPopover.addEventListener('click', event => {
-    const option = event.target.closest('[data-table]');
-    if (!option) return;
-    sourcePicker.setAttribute('aria-expanded', 'false');
-    selectPopover.hidden = true;
-    loadTable(option.dataset.table);
   });
 
   tableFilter.addEventListener('change', () => loadTable(tableFilter.value));
@@ -745,36 +809,41 @@
   document.getElementById('reset-filters').addEventListener('click', resetFilters);
   document.getElementById('empty-reset').addEventListener('click', resetFilters);
 
-  grid.addEventListener('pointermove', event => {
-    const card = event.target.closest('.build-card');
-    if (!card || event.pointerType !== 'mouse') return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
-    card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
-    card.classList.add('spotlight-active');
-  });
-  grid.addEventListener('pointerleave', event => {
-    event.target.querySelectorAll('.spotlight-active').forEach(card => card.classList.remove('spotlight-active'));
-  });
-
   grid.addEventListener('click', event => {
     const variant = event.target.closest('.variant-trigger');
     if (variant) { openVariant(variant); return; }
     const favorite = event.target.closest('[data-favorite]');
-    if (favorite) { toggleFavorite(favorite.dataset.favorite); return; }
+    if (favorite) { toggleFavorite(favorite); return; }
     const copy = event.target.closest('[data-copy]');
     if (copy) { copyCode(allBuilds.find(item => item.id === copy.dataset.copy), copy); return; }
   });
 
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && (activeSelect || activeVariant)) {
-      event.preventDefault(); const trigger = activeVariant?.trigger || selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger'); closeSelect(); trigger?.focus({ preventScroll: true });
+      event.preventDefault();
+      const opener = currentTrigger();
+      closeSelect();
+      opener?.focus({ preventScroll: true });
+      return;
     }
-    const trigger = event.target.closest('.custom-select-trigger, .variant-trigger');
+    if (event.key === 'Escape' && importPanel.open) {
+      event.preventDefault();
+      importPanel.open = false;
+      importPanel.querySelector('summary').focus({ preventScroll: true });
+      return;
+    }
+    if (event.key === 'Tab' && !selectPopover.hidden) {
+      const opener = currentTrigger();
+      closeSelect();
+      opener?.focus({ preventScroll: true });
+      return;
+    }
+    const trigger = event.target.closest('.custom-select-trigger, .variant-trigger, #source-picker-trigger');
     if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && trigger) {
       event.preventDefault();
       if (selectPopover.hidden) {
-        if (trigger.matches('.variant-trigger')) openVariant(trigger);
+        if (trigger === sourcePicker) openSelect(tableFilter, sourcePicker);
+        else if (trigger.matches('.variant-trigger')) openVariant(trigger);
         else openSelect(trigger.dataset.select === 'category' ? categoryFilter : tierFilter, trigger);
       }
       const options = [...selectPopover.querySelectorAll('[role=option]')];
@@ -787,10 +856,6 @@
         event.preventDefault();
         const next = event.key === 'Home' ? 0 : event.key === 'End' ? options.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
         options[next]?.focus();
-      } else if (event.key === 'Tab') {
-        const menuTrigger = activeVariant?.trigger || selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger');
-        closeSelect();
-        menuTrigger?.focus({ preventScroll: true });
       }
     }
     if (event.key === 'Escape' && event.target.matches('.search-input')) {
@@ -809,6 +874,8 @@
         fetch('./data/weapon-assets.json').then(response => response.ok ? response.json() : {}).catch(() => ({})),
         fetch('./data/showcase.json').then(response => response.ok ? response.json() : []).catch(() => [])
       ]);
+      const imported = await fetch(apiUrl('/api/tables'), { signal:AbortSignal.timeout(4000) }).then(response => response.ok ? response.json() : []).catch(() => []);
+      tables = [...tables, ...imported.map(table => ({ ...table, dataUrl:apiUrl(table.dataUrl) }))];
       if (!tables.length) throw new Error('没有可用数据表');
       favoriteGroups = new Set([...favoriteGroups].map(key => DEFAULT_MODE_ORDER.some(name => key.startsWith(`${name}::`)) ? `${tables[0].id}::${key}` : key));
       renderTables();
@@ -822,6 +889,23 @@
       emptyState.querySelector('p').textContent = '请刷新页面，或检查本地网页服务是否正常运行。';
     }
   }
+
+  document.getElementById('import-form')?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const input = document.getElementById('import-url');
+    const status = document.getElementById('import-status');
+    const button = event.currentTarget.querySelector('button[type="submit"]');
+    button.disabled = true; status.textContent = '正在读取公开表格…';
+    try {
+      const response = await fetch(apiUrl('/api/import-table'), { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:input.value.trim()}), signal:AbortSignal.timeout(180000) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || '读取失败');
+      const table = { ...payload.table, dataUrl:apiUrl(payload.table.dataUrl) };
+      tables = [...tables.filter(item => item.id !== table.id), table]; renderTables(); input.value=''; status.textContent=`已添加「${table.name}」，共读取 ${payload.builds.length} 套方案。${(payload.warnings || []).join(' ')}`;
+      await loadTable(table.id);
+    } catch (error) { status.textContent = error instanceof TypeError ? '连接读取服务失败，请使用 python3 server.py 启动网页，或检查服务是否在线。' : error.message || '在线读取失败'; }
+    finally { button.disabled = false; }
+  });
 
   initialize();
 })();
