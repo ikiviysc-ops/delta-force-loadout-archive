@@ -1,0 +1,518 @@
+(() => {
+  'use strict';
+
+  const MODES = ['烽火地带', '黑潮爆破', '高操控方案', '全面战场'];
+  const modeDescriptions = {
+    '烽火地带': '全枪械方案',
+    '黑潮爆破': '黑潮爆破',
+    '高操控方案': '猛攻 · 高操控',
+    '全面战场': '全面战场'
+  };
+  const modeTotals = new Map();
+  const grid = document.getElementById('build-grid');
+  const tabs = document.getElementById('mode-tabs');
+  const searchInput = document.getElementById('search-input');
+  const categoryFilter = document.getElementById('category-filter');
+  const tierFilter = document.getElementById('tier-filter');
+  const favoriteFilter = document.getElementById('favorites-filter');
+  const resultSummary = document.getElementById('results-summary');
+  const emptyState = document.getElementById('empty-state');
+  const toast = document.getElementById('toast');
+
+  const selectLabels = new Map([
+    [categoryFilter, document.querySelector('#category-select-wrap [data-current]')],
+    [tierFilter, document.querySelector('#tier-select-wrap [data-current]')]
+  ]);
+  const selectWrappers = new Map([
+    [categoryFilter, document.getElementById('category-select-wrap')],
+    [tierFilter, document.getElementById('tier-select-wrap')]
+  ]);
+  const selectPopover = document.createElement('div');
+  selectPopover.id = 'select-popover';
+  selectPopover.className = 'custom-select-menu';
+  selectPopover.setAttribute('role', 'listbox');
+  selectPopover.hidden = true;
+  document.body.appendChild(selectPopover);
+  let activeSelect = null;
+  let activeVariant = null;
+
+  let allBuilds = [];
+  let weaponImages = {};
+  let mode = MODES[0];
+  let searchQuery = '';
+  let onlyFavorites = false;
+  let favoriteGroups = new Set(readStored('delta-build-favorites', []));
+  let selectedBuilds = new Map();
+  let toastTimer;
+
+  const categoryLabels = {
+    '突击步枪': '突击步枪', '冲锋枪': '冲锋枪', '战斗步枪': '战斗步枪', '射手步枪': '射手步枪',
+    '机枪': '机枪', '狙击枪': '狙击枪', '霰弹枪': '霰弹枪', '手枪': '手枪', '弓弩': '弓弩', '其他': '其他', '步枪': '步枪'
+  };
+
+  function readStored(key, fallback) {
+    try {
+      const value = localStorage.getItem(key);
+      return value ? JSON.parse(value) : fallback;
+    } catch (_) { return fallback; }
+  }
+
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function groupKey(item) { return `${item.mode}::${item.weapon}`; }
+
+  function makeGroups(items) {
+    const map = new Map();
+    for (const item of items) {
+      const key = groupKey(item);
+      if (!map.has(key)) map.set(key, { key, mode: item.mode, weapon: item.weapon, category: item.category, builds: [] });
+      map.get(key).builds.push(item);
+    }
+    return [...map.values()];
+  }
+
+  function weaponCount(items) { return new Set(items.map(item => item.weapon)).size; }
+
+  function updateStats() {
+    document.getElementById('stat-builds').textContent = String(allBuilds.length).padStart(3, '0');
+    document.getElementById('stat-weapons').textContent = String(weaponCount(allBuilds)).padStart(2, '0');
+  }
+
+  function renderTabs() {
+    tabs.innerHTML = MODES.map((name, index) => {
+      const count = modeTotals.get(name) || 0;
+      return `<button class="mode-tab" type="button" data-mode="${escapeHtml(name)}" aria-pressed="${mode === name}" aria-controls="build-grid"><span class="tab-index">0${index + 1}</span>&nbsp; ${escapeHtml(modeDescriptions[name])}<small>${String(count).padStart(2, '0')}</small></button>`;
+    }).join('');
+  }
+
+  function fillSelects() {
+    const builds = allBuilds.filter(item => item.mode === mode);
+    const categories = [...new Set(builds.map(item => item.category))].sort((a, b) => a.localeCompare(b, 'zh-CN'));
+    const tiers = [...new Set(builds.map(item => item.tier).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-CN', { numeric: true }));
+    const prevCategory = categoryFilter.value || 'all';
+    const prevTier = tierFilter.value || 'all';
+    categoryFilter.innerHTML = '<option value="all">全部类型</option>' + categories.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+    tierFilter.innerHTML = '<option value="all">全部评级</option>' + tiers.map(x => `<option value="${escapeHtml(x)}">${escapeHtml(x)}</option>`).join('');
+    categoryFilter.value = categories.includes(prevCategory) ? prevCategory : 'all';
+    tierFilter.value = tiers.includes(prevTier) ? prevTier : 'all';
+    syncSelectLabel(categoryFilter);
+    syncSelectLabel(tierFilter);
+  }
+
+  function syncSelectLabel(select) {
+    const label = selectLabels.get(select);
+    if (label) label.textContent = select.selectedOptions[0]?.textContent || '';
+  }
+
+  function closeSelect() {
+    if (!activeSelect && !activeVariant) return;
+    const trigger = activeVariant?.trigger || (activeSelect && selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger'));
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+    selectPopover.hidden = true;
+    activeSelect = null;
+    activeVariant = null;
+  }
+
+  function placePopover(trigger) {
+    const rect = trigger.getBoundingClientRect();
+    const width = Math.max(rect.width, 164);
+    selectPopover.style.width = `${Math.min(width, innerWidth - 24)}px`;
+    selectPopover.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - width - 12))}px`;
+    const menuHeight = Math.min(320, innerHeight - 24);
+    selectPopover.style.maxHeight = `${menuHeight}px`;
+    selectPopover.style.top = `${Math.max(12, Math.min(rect.bottom + 7, innerHeight - menuHeight - 12))}px`;
+  }
+
+  function openSelect(select, trigger) {
+    if (activeSelect === select) { closeSelect(); return; }
+    const wrapper = selectWrappers.get(select);
+    if (!wrapper) return;
+    if (activeSelect || activeVariant) closeSelect();
+    activeSelect = select;
+    trigger.setAttribute('aria-expanded', 'true');
+    selectPopover.setAttribute('aria-label', selectWrappers.get(select)?.querySelector('.select-caption')?.textContent || '筛选');
+    selectPopover.innerHTML = [...select.options].map(option =>
+      `<button class="custom-select-option" type="button" role="option" data-value="${escapeHtml(option.value)}" aria-selected="${option.value === select.value}"><span>${escapeHtml(option.textContent)}</span>${option.value === select.value ? '<span class="option-check" aria-hidden="true">✓</span>' : ''}</button>`
+    ).join('');
+    selectPopover.hidden = false;
+    placePopover(trigger);
+  }
+
+  function openVariant(trigger) {
+    const groupKey = trigger.dataset.group;
+    if (activeVariant?.groupKey === groupKey) { closeSelect(); return; }
+    if (activeSelect || activeVariant) closeSelect();
+    activeVariant = { groupKey, trigger, card: trigger.closest('.build-card') };
+    trigger.setAttribute('aria-expanded', 'true');
+    selectPopover.setAttribute('aria-label', `${activeVariant.card.querySelector('.weapon-name').textContent} 的改装方案`);
+    const builds = allBuilds.filter(item => groupKeyFor(item) === groupKey);
+    selectPopover.innerHTML = builds.map(build => {
+      const label = [build.style || '基础方案', build.tier, build.price].filter(Boolean).join(' · ');
+      return `<button class="custom-select-option" type="button" role="option" data-build="${escapeHtml(build.id)}" aria-selected="${build.id === trigger.dataset.selected}"><span>${escapeHtml(label)}</span>${build.id === trigger.dataset.selected ? '<span class="option-check" aria-hidden="true">✓</span>' : ''}</button>`;
+    }).join('');
+    selectPopover.hidden = false;
+    placePopover(trigger);
+  }
+
+  function groupKeyFor(item) { return `${item.mode}::${item.weapon}`; }
+
+  function updateCardBuild(card, groupKey, build) {
+    if (!card || !build) return;
+    selectedBuilds.set(groupKey, build.id);
+    const trigger = card.querySelector('.variant-trigger');
+    if (trigger) {
+      trigger.dataset.selected = build.id;
+      trigger.querySelector('.variant-current').textContent = [build.style || '基础方案', build.tier, build.price].filter(Boolean).join(' · ');
+    }
+    const copy = card.querySelector('.copy-button');
+    copy.dataset.copy = build.id;
+    const code = card.querySelector('[data-code-box]');
+    code.textContent = build.code;
+    code.title = build.code;
+    card.querySelector('[data-style-name]').textContent = build.style || '基础方案';
+    let tier = card.querySelector('.pill.tier');
+    if (build.tier && !tier) {
+      card.querySelector('.card-meta').insertAdjacentHTML('afterbegin', `<span class="pill tier">${escapeHtml(build.tier)}</span>`);
+      tier = card.querySelector('.pill.tier');
+    }
+    if (tier) { tier.textContent = build.tier || ''; tier.hidden = !build.tier; }
+    let price = card.querySelector('.price-value');
+    if (build.price && !price) {
+      card.querySelector('.detail-row').insertAdjacentHTML('beforeend', '<div class="price-value"></div>');
+      price = card.querySelector('.price-value');
+    }
+    if (price) {
+      price.innerHTML = build.price ? `${escapeHtml(build.price)}<span class="price-label">改装成本</span>` : '';
+      price.hidden = !build.price;
+    }
+    selectPopover.querySelectorAll('[data-build]').forEach(option => {
+      const selected = option.dataset.build === build.id;
+      option.setAttribute('aria-selected', String(selected));
+      option.querySelector('.option-check')?.remove();
+      if (selected) option.insertAdjacentHTML('beforeend', '<span class="option-check" aria-hidden="true">✓</span>');
+    });
+  }
+
+  function buildCategories() {
+    document.querySelectorAll('.custom-select-trigger[data-select]').forEach(trigger => {
+      const select = trigger.dataset.select === 'category' ? categoryFilter : tierFilter;
+      trigger.addEventListener('click', event => {
+        event.preventDefault();
+        openSelect(select, trigger);
+      });
+    });
+    selectPopover.addEventListener('click', event => {
+      const option = event.target.closest('.custom-select-option');
+      if (!option) return;
+      if (activeVariant) {
+        const build = allBuilds.find(item => item.id === option.dataset.build);
+        updateCardBuild(activeVariant.card, activeVariant.groupKey, build);
+        closeSelect();
+        return;
+      }
+      if (!activeSelect) return;
+      if (activeSelect.value !== option.dataset.value) {
+        activeSelect.value = option.dataset.value;
+        syncSelectLabel(activeSelect);
+        closeSelect();
+        render();
+      } else {
+        closeSelect();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if ((!activeSelect && !activeVariant) || selectPopover.contains(event.target)) return;
+      if (activeVariant?.trigger === event.target || activeVariant?.trigger.contains(event.target)) return;
+      if (activeSelect && selectWrappers.get(activeSelect)?.contains(event.target)) return;
+      closeSelect();
+    });
+    window.addEventListener('resize', closeSelect, { passive: true });
+    window.addEventListener('scroll', event => {
+      const trigger = activeVariant?.trigger || (activeSelect && selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger'));
+      if (!trigger || event.target === selectPopover) return;
+      const rect = trigger.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > innerHeight) { closeSelect(); return; }
+      placePopover(trigger);
+    }, { passive: true, capture: true });
+  }
+
+  function persistFavorites() {
+    try { localStorage.setItem('delta-build-favorites', JSON.stringify([...favoriteGroups])); } catch (_) { /* Private browsing may disable storage. */ }
+    document.getElementById('favorite-count').textContent = String(favoriteGroups.size);
+  }
+
+  function updateSummary(groups, buildCount) {
+    const favText = onlyFavorites ? ' · 收藏' : '';
+    resultSummary.innerHTML = `显示 <strong>${groups}</strong> 把枪械 <span class="result-muted">/ ${buildCount} 套方案${favText}</span>`;
+  }
+
+  function normalizeSearch(value) { return String(value || '').toLocaleLowerCase().trim(); }
+
+  const weaponNameCollator = new Intl.Collator('zh-CN', { numeric: true, sensitivity: 'base' });
+
+  function getVisibleGroups() {
+    const query = normalizeSearch(searchQuery);
+    const category = categoryFilter.value;
+    const tier = tierFilter.value;
+    const modeGroups = makeGroups(allBuilds.filter(item => item.mode === mode));
+    const hasWeaponPrefix = query && modeGroups.some(group => normalizeSearch(group.weapon).startsWith(query));
+    const singleLetterPrefix = /^[a-z]$/i.test(query);
+    const prefixOnly = Boolean(query) && (hasWeaponPrefix || singleLetterPrefix);
+    const groups = [];
+
+    for (const group of modeGroups) {
+      const weapon = normalizeSearch(group.weapon);
+      const allowedBuilds = group.builds.filter(item => {
+        if (onlyFavorites && !favoriteGroups.has(group.key)) return false;
+        if (category !== 'all' && item.category !== category) return false;
+        if (tier !== 'all' && item.tier !== tier) return false;
+        return true;
+      });
+      if (!allowedBuilds.length) continue;
+
+      if (prefixOnly) {
+        if (!weapon.startsWith(query)) continue;
+        group.builds = allowedBuilds;
+      } else if (query) {
+        const nameMatch = weapon.includes(query);
+        const matchingBuilds = allowedBuilds.filter(item =>
+          normalizeSearch([item.weapon, item.style, item.category, item.tier, item.price, item.code].join(' ')).includes(query)
+        );
+        if (!nameMatch && !matchingBuilds.length) continue;
+        group.builds = nameMatch ? allowedBuilds : matchingBuilds;
+      } else {
+        group.builds = allowedBuilds;
+      }
+      groups.push(group);
+    }
+
+    if (query) {
+      groups.sort((a, b) => {
+        const rank = group => {
+          const weapon = normalizeSearch(group.weapon);
+          if (weapon === query) return 0;
+          if (weapon.startsWith(query)) return 1;
+          if (weapon.includes(query)) return 2;
+          return 3;
+        };
+        return rank(a) - rank(b) || weaponNameCollator.compare(a.weapon, b.weapon);
+      });
+    }
+    return groups;
+  }
+
+  function weaponNumber(index) { return String(index + 1).padStart(3, '0'); }
+
+  function weaponIllustration(category, weapon) {
+    const forms = {
+      '战斗步枪': '<path class="weapon-body" d="M31 41h35l23-11h80l20 9h49l20-6h49v9h31v8h-40l-17 7h-45l-20-7h-34l-13 7h-47l-16-10H68l-18 9H31z"/><path class="weapon-detail" d="m68 40-26-18-18 2 14 23 20 5 14-8zm54 9 5 26h11l10-26zm62 0 6 18h10l5-18zm-45-19V19h31v11m31 4 11 14m18-11h24"/><path class="weapon-line" d="M99 30V20h33m59 4h29v10m-113 16h42m75-2h25m-91 8v15m39-20v14m-71-43 10 8m66-3v10"/><circle class="weapon-accent" cx="174" cy="40" r="2.4"/>',
+      '射手步枪': '<path class="weapon-body" d="M16 43h51l25-10h87l19 8h66l24-5h37v8h-22v7h-44l-28-6h-52l-14 6h-65l-20-8H48l-19 8H16z"/><path class="weapon-detail" d="m67 42-32-18-18 3 17 22 22 4 14-8zm77 8 3 22h10l10-22zm-45-17V18h49v14m14 2V22h38v10m-6 6h33"/><path class="weapon-line" d="M98 20h48m14 3h32m-93 29h51m65-2h31m-115-19-9 9m42 10v19m52-28v12m-11-8h19"/><circle class="weapon-accent" cx="140" cy="24" r="2.5"/>',
+      '冲锋枪': '<path class="weapon-body" d="M53 39h30l18-9h55l13 8h31l17-6h46v8h23v8h-33l-13 5h-38l-14-5h-26l-9 5h-39l-10-8H82l-17 8H53z"/><path class="weapon-detail" d="m81 39-18-14-15 2 9 20 15 5 11-8zm53 8 3 19h9l8-19zm-28-18V20h18v9m70 4 8 14m33-9h21"/><path class="weapon-line" d="M103 31V22h28m51 2h21v9m-85 14h37m-30-19-8 8m64-3v11m-46 5v16m39-19v10h14"/><circle class="weapon-accent" cx="159" cy="39" r="2.2"/>',
+      '狙击枪': '<path class="weapon-body" d="M19 41h47l29-10h83l17 8h72l22-5h34v8h-21v7h-47l-26-5h-52l-12 5H99l-19-8H49l-18 8H19z"/><path class="weapon-detail" d="m66 39-29-19-18 2 15 23 21 5 14-8zm73 8 3 23h10l9-23zm-42-17V17h46v13m14 1V23h37v9m-5 4h27"/><path class="weapon-line" d="M97 19h41m16 4h31m-92 24h48m64-2h26m-113-19-8 9m39 9v19m57-28v13m-8-9h17"/><circle class="weapon-accent" cx="139" cy="23" r="2.4"/>',
+      '机枪': '<path class="weapon-body" d="M29 39h35l23-11h70l20 8h48l20-6h50v8h28v9h-35l-18 6h-44l-17-7h-33l-12 7h-50l-13-9H67l-17 8H29z"/><path class="weapon-detail" d="m65 39-26-17-18 3 14 23 20 5 14-9zm53 8v22h34V47zm69-19V16h37v11m-44 1v-9h-27v9m78 9 8 15"/><path class="weapon-line" d="M97 29v-9h33m27-1h44m-88 28h33m75-9h27m-115 9 2 22m18-22-1 22m-49-37-8 9m87-14v9m37-3v11"/><circle class="weapon-accent" cx="171" cy="39" r="2.4"/>',
+      '霰弹枪': '<path class="weapon-body" d="M34 40h35l22-10h71l16 8h51l17-7h44v8h22v9h-32l-17 5h-47l-19-6h-33l-11 6h-43l-16-9H67l-17 8H34z"/><path class="weapon-detail" d="m68 39-25-17-17 2 13 23 20 5 14-8zm52 8 4 25h10l9-25zm-23-18V20h43v9m61 3 9 15m-8-16v-7h25v7"/><path class="weapon-line" d="M99 20h36m-50 28h46m65-4h24m-106 5v22m-47-34-9 9m93-26v8m37 0h19"/><circle class="weapon-accent" cx="147" cy="39" r="2.4"/>',
+      '手枪': '<path class="weapon-body" d="M74 38h113l18 8h40v10h-42l-23-9h-70l-12 10H88l5-16H74z"/><path class="weapon-detail" d="m105 50 9 29h18l5-29zm72-12V27h23v11m-85 0V31h38v7"/><path class="weapon-line" d="M94 39h87m-58-8h37m-47 20-2 19m56-28v8m-31-8v8"/><circle class="weapon-accent" cx="175" cy="43" r="2.2"/>',
+      '弓弩': '<path class="weapon-body" d="M37 45h117l31-6h32l38 6-38 6h-32l-31-6H37z"/><path class="weapon-detail" d="M37 45 16 17l8-7 29 35-29 35-8-7 21-28zm218 0 21-28-8-7-29 35 29 35 8-7-21-28z"/><path class="weapon-line" d="M24 14 263 76m0-62L24 76m130-31v21h26V45m-45-8h44"/><circle class="weapon-accent" cx="154" cy="45" r="2.3"/>'
+    };
+    const defaultForm = '<path class="weapon-body" d="M31 39h30l22-10h70l17 8h45l20-7h51v8h31v8h-38l-12 5h-48l-16-5h-34l-10 5h-47l-12-8H69l-18 8H31z"/><path class="weapon-detail" d="m61 38-25-18-17 2 14 25 20 5 12-8zm50 9 4 28h10l10-28zm61 0 6 17h9l5-17zm-44-18V20h19v9m37 7 13 12m29-8h22"/><path class="weapon-line" d="M87 29V20h31m48 3h28v11m-117 9h46m68-2h20m-100 7-1 18m36-18v19m-39-43 9 7m71-2v8m70-1h17"/><circle class="weapon-accent" cx="164" cy="39" r="2.4"/>';
+    return `<svg class="weapon-art" viewBox="0 0 340 100" role="img" aria-label="${escapeHtml(weapon)} ${escapeHtml(category)} 枪械示意图" xmlns="http://www.w3.org/2000/svg"><title>${escapeHtml(weapon)} · ${escapeHtml(category)}</title>${forms[category] || defaultForm}</svg>`;
+  }
+
+    function weaponVisual(group, index) {
+    const aliases = {
+    'AS-VAL': 'AS Val', 'AS VAL': 'AS Val', 'ASH-12': 'ASh-12',
+      'QBZ95': 'QBZ95-1', 'QBZ-95': 'QBZ95-1', 'SG-552': 'SG552',
+      'SMG45': 'SMG-45', 'QSZ92G': 'QSZ-92G', 'MiNi-14': 'Mini-14',
+      '腾龙': 'CI-19', '野牛': 'Bizon', '勇士': 'Vityaz', '沙漠之鹰': 'Desert Eagle'
+    };
+    const imageName = aliases[group.weapon] ?? group.weapon;
+    const asset = weaponImages[imageName];
+    const src = typeof asset === 'string' ? asset : asset?.src;
+    const image = src ? `<img class="weapon-photo" src="${escapeHtml(src)}" alt="${escapeHtml(group.weapon)} 枪械游戏图片" width="960" height="400" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false">` : '';
+    const fallback = `<div class="weapon-fallback" ${src ? 'hidden' : ''}>${weaponIllustration(group.category, group.weapon)}</div>`;
+    const source = src ? 'IN-GAME ASSET' : 'TYPE ILLUSTRATION';
+    return `<div class="weapon-visual" data-type="${escapeHtml(group.category)}"><div class="weapon-visual-grid" aria-hidden="true"></div>${image}${fallback}<span class="visual-info">${escapeHtml(categoryLabels[group.category] || group.category)} <span>·</span> ${source}</span><span class="visual-no">${weaponNumber(index)}</span></div>`;
+  }
+
+  function getCardMarkup(group, index) {
+    const remembered = selectedBuilds.get(group.key);
+    const selected = group.builds.find(build => build.id === remembered) || group.builds[0];
+    if (!selected) return '';
+    selectedBuilds.set(group.key, selected.id);
+    const saved = favoriteGroups.has(group.key);
+    const hasMultiple = group.builds.length > 1;
+    const optionSelect = hasMultiple
+      ? `<label class="variant-label">选择改装配置 <span>· ${group.builds.length} 套</span></label><div class="variant-select-wrap"><button class="variant-select variant-trigger" type="button" data-group="${escapeHtml(group.key)}" data-selected="${escapeHtml(selected.id)}" aria-haspopup="listbox" aria-expanded="false"><span class="variant-current">${escapeHtml([selected.style || '基础方案', selected.tier, selected.price].filter(Boolean).join(' · '))}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button></div>`
+      : `<p class="variant-label">当前改装方案</p><div class="variant-select-wrap"><div class="variant-select single-variant">${escapeHtml(selected.style || '基础方案')}</div></div>`;
+    const price = selected.price ? `<div class="price-value">${escapeHtml(selected.price)}<span class="price-label">改装成本</span></div>` : '';
+    return `<article class="build-card" data-group-card="${escapeHtml(group.key)}">
+      ${weaponVisual(group, index)}
+      <div class="card-top">
+        <div><div class="weapon-overline">${escapeHtml(group.category)} <span>· ${escapeHtml(modeDescriptions[mode])}</span></div><div class="card-title-line"><h3 class="weapon-name">${escapeHtml(group.weapon)}</h3></div></div>
+        <button class="favorite-button" type="button" data-favorite="${escapeHtml(group.key)}" aria-label="${saved ? '取消收藏' : '收藏'} ${escapeHtml(group.weapon)}" aria-pressed="${saved}" title="${saved ? '取消收藏' : '收藏'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg></button>
+        <span class="card-index">${weaponNumber(index)}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">${selected.tier ? `<span class="pill tier">${escapeHtml(selected.tier)}</span>` : ''}<span class="pill category">${escapeHtml(group.category)}</span><span class="pill">${group.builds.length} 个方案</span></div>
+        ${optionSelect}
+        <div class="detail-row"><div class="detail-info"><span class="detail-caption">改装风格</span><span class="detail-name" data-style-name>${escapeHtml(selected.style || '基础方案')}</span></div>${price}</div>
+        <div class="code-wrap"><div class="code-heading"><span>改枪码 <span class="copy-hint">/ BUILD CODE</span></span><span class="copy-hint">完整代码</span></div><div class="code-box" data-code-box title="${escapeHtml(selected.code)}">${escapeHtml(selected.code)}</div></div>
+        <div class="card-actions"><button class="copy-button" type="button" data-copy="${escapeHtml(selected.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>复制改枪码</button><button class="open-code-button" type="button" data-expand aria-label="展开或收起完整改枪码" title="展开或收起完整改枪码"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 8l-4-4m12 0 4 4M4 16l4-4m12 4-4-4"/></svg></button></div>
+      </div></article>`;
+  }
+
+  function render() {
+    if (!allBuilds.length) return;
+    fillSelects();
+    const groups = getVisibleGroups();
+    const buildCount = groups.reduce((sum, group) => sum + group.builds.length, 0);
+    updateSummary(groups.length, buildCount);
+    grid.replaceChildren();
+    const columns = [document.createElement('div'), document.createElement('div')];
+    columns.forEach((column, index) => {
+      column.className = 'masonry-column';
+      column.setAttribute('aria-label', `方案列 ${index + 1}`);
+      grid.appendChild(column);
+    });
+      const estimatedHeights = [0, 0];
+      groups.forEach((group, index) => {
+        const template = document.createElement('template');
+        template.innerHTML = getCardMarkup(group, index).trim();
+        const columnIndex = estimatedHeights[0] <= estimatedHeights[1] ? 0 : 1;
+        columns[columnIndex].appendChild(template.content.firstElementChild);
+        const styleLength = group.builds[0]?.style?.length || 0;
+        estimatedHeights[columnIndex] += 390 + Math.min(32, group.weapon.length * 2) + Math.min(20, styleLength) + Math.min(16, group.builds.length * 1.5);
+      });
+    grid.hidden = groups.length === 0;
+    emptyState.hidden = groups.length > 0;
+    grid.setAttribute('aria-busy', 'false');
+    favoriteFilter.setAttribute('aria-pressed', String(onlyFavorites));
+    persistFavorites();
+  }
+
+  function toastMessage(text) {
+    toast.textContent = text;
+    toast.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+  }
+
+  async function copyCode(build) {
+    if (!build) return;
+    try {
+      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(build.code);
+      else {
+        const area = document.createElement('textarea');
+        area.value = build.code;
+        area.style.position = 'fixed'; area.style.opacity = '0';
+        document.body.appendChild(area); area.select();
+        const success = document.execCommand('copy'); area.remove();
+        if (!success) throw new Error('Clipboard unavailable');
+      }
+      toastMessage(`${build.weapon} · ${build.style || '改枪码'} 已复制`);
+    } catch (_) {
+      toastMessage('复制失败，请选中代码后手动复制');
+    }
+  }
+
+  function toggleFavorite(key) {
+    favoriteGroups.has(key) ? favoriteGroups.delete(key) : favoriteGroups.add(key);
+    render();
+  }
+
+  function resetFilters() {
+    searchInput.value = '';
+    searchQuery = '';
+    categoryFilter.value = 'all';
+    tierFilter.value = 'all';
+    onlyFavorites = false;
+    syncSelectLabel(categoryFilter);
+    syncSelectLabel(tierFilter);
+    closeSelect();
+    render();
+  }
+
+  tabs.addEventListener('click', event => {
+    const button = event.target.closest('[data-mode]');
+    if (!button) return;
+    mode = button.dataset.mode;
+    categoryFilter.value = 'all';
+    tierFilter.value = 'all';
+    renderTabs();
+    render();
+  });
+
+  document.getElementById('search-form').addEventListener('submit', event => {
+    event.preventDefault();
+    searchQuery = searchInput.value;
+    closeSelect();
+    render();
+    document.getElementById('armory').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  searchInput.addEventListener('input', () => {
+    searchQuery = searchInput.value;
+    closeSelect();
+    render();
+  });
+  categoryFilter.addEventListener('change', render);
+  tierFilter.addEventListener('change', render);
+  document.getElementById('search-clear').addEventListener('click', () => {
+    searchInput.value = ''; searchQuery = ''; render();
+  });
+  favoriteFilter.addEventListener('click', () => { onlyFavorites = !onlyFavorites; render(); });
+  document.getElementById('reset-filters').addEventListener('click', resetFilters);
+  document.getElementById('empty-reset').addEventListener('click', resetFilters);
+
+  grid.addEventListener('click', event => {
+    const variant = event.target.closest('.variant-trigger');
+    if (variant) { openVariant(variant); return; }
+    const favorite = event.target.closest('[data-favorite]');
+    if (favorite) { toggleFavorite(favorite.dataset.favorite); return; }
+    const copy = event.target.closest('[data-copy]');
+    if (copy) { copyCode(allBuilds.find(item => item.id === copy.dataset.copy)); return; }
+    const expand = event.target.closest('[data-expand]');
+    if (expand) {
+      const box = expand.closest('.card-body')?.querySelector('.code-box');
+      box?.classList.toggle('is-expanded');
+      expand.setAttribute('aria-pressed', String(box?.classList.contains('is-expanded')));
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && (activeSelect || activeVariant)) {
+      event.preventDefault(); const trigger = activeVariant?.trigger || selectWrappers.get(activeSelect)?.querySelector('.custom-select-trigger'); closeSelect(); trigger?.focus({ preventScroll: true });
+    }
+    if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && !selectPopover.hidden && document.activeElement.matches('.custom-select-trigger, .variant-trigger')) {
+      event.preventDefault(); selectPopover.querySelector('[role=option]')?.focus();
+    }
+    if (event.key === 'Escape' && event.target.matches('.search-input')) {
+      searchInput.value = ''; searchQuery = ''; render();
+    }
+    if (event.key === '/' && !event.metaKey && !event.ctrlKey && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+      event.preventDefault(); searchInput.focus({ preventScroll: true });
+    }
+  });
+
+  buildCategories();
+
+  Promise.all([
+    fetch('./data/builds.json').then(response => { if (!response.ok) throw new Error('方案数据读取失败'); return response.json(); }),
+    fetch('./data/weapon-assets.json').then(response => response.ok ? response.json() : {}).catch(() => ({}))
+  ])
+    .then(([data, images]) => {
+      allBuilds = data;
+      weaponImages = images;
+      for (const name of MODES) modeTotals.set(name, allBuilds.filter(item => item.mode === name).length);
+      updateStats();
+      renderTabs();
+      render();
+    })
+    .catch(() => {
+      grid.setAttribute('aria-busy', 'false');
+      emptyState.hidden = false;
+      emptyState.innerHTML = '<span class="empty-cross" aria-hidden="true">!</span><h3>方案数据没有加载</h3><p>请在项目目录启动本地网页服务后重新打开。可运行 <code>python3 -m http.server 8000</code>，再访问 <code>http://localhost:8000</code>。</p>';
+    });
+})();

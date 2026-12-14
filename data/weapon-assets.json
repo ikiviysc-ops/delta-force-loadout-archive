@@ -1,0 +1,352 @@
+{
+  "CI-19": {
+    "src": "./assets/weapons/ci-19.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/CI-19_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "PTR-32": {
+    "src": "./assets/weapons/ptr-32.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/PTR-32_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SG552": {
+    "src": "./assets/weapons/sg552.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SG552_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M7": {
+    "src": "./assets/weapons/m7.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M7_Battle_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M16A4": {
+    "src": "./assets/weapons/m16a4.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M16A4_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "K416": {
+    "src": "./assets/weapons/k416.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/K416_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "ASh-12": {
+    "src": "./assets/weapons/ash-12.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/ASh-12_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AKM": {
+    "src": "./assets/weapons/akm.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/AKM_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SR-3M": {
+    "src": "./assets/weapons/sr-3m.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SR-3M_Compact_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "Bizon": {
+    "src": "./assets/weapons/bizon.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/Bizon_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "Vector": {
+    "src": "./assets/weapons/vector.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/Vector_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "MP5": {
+    "src": "./assets/weapons/mp5.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/MP5_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "S12K": {
+    "src": "./assets/weapons/s12k.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/S12K_Shotgun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M250": {
+    "src": "./assets/weapons/m250.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M250_General_Machine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M249": {
+    "src": "./assets/weapons/m249.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M249_Light_Machine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "PKM": {
+    "src": "./assets/weapons/pkm.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/PKM_General_Machine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SKS": {
+    "src": "./assets/weapons/sks.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SKS_Marksman_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M14": {
+    "src": "./assets/weapons/m14.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M14_Marksman_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "VSS": {
+    "src": "./assets/weapons/vss.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/VSS_Marksman_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "Mini-14": {
+    "src": "./assets/weapons/mini-14.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/Mini-14_Marksman_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AWM": {
+    "src": "./assets/weapons/awm.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/AWM_Sniper_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M700": {
+    "src": "./assets/weapons/m700.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M700_Sniper_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SV-98": {
+    "src": "./assets/weapons/sv-98.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SV-98_Sniper_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M1911": {
+    "src": "./assets/weapons/m1911.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M1911.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "G17": {
+    "src": "./assets/weapons/g17.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/G17.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "G18": {
+    "src": "./assets/weapons/g18.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/G18.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "Desert Eagle": {
+    "src": "./assets/weapons/desert-eagle.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/Desert_Eagle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "QSZ-92G": {
+    "src": "./assets/weapons/qsz-92g.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/QSZ-92G.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AK-12": {
+    "src": "./assets/weapons/ak-12.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/AK-12_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AKS-74": {
+    "src": "./assets/weapons/aks-74.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/AKS-74_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AS Val": {
+    "src": "./assets/weapons/as-val.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/AS_Val_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AUG": {
+    "src": "./assets/weapons/aug.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/AUG_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "CAR-15": {
+    "src": "./assets/weapons/car-15.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/CAR-15_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "G3": {
+    "src": "./assets/weapons/g3.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/G3_Battle_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M1014": {
+    "src": "./assets/weapons/m1014.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M1014_Shotgun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M4A1": {
+    "src": "./assets/weapons/m4a1.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M4A1_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "M870": {
+    "src": "./assets/weapons/m870.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/M870_Shotgun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "MP7": {
+    "src": "./assets/weapons/mp7.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/MP7.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "P90": {
+    "src": "./assets/weapons/p90.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/P90_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "PSG-1": {
+    "src": "./assets/weapons/psg-1.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/PSG-1_Marksman_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "QBZ95-1": {
+    "src": "./assets/weapons/qbz95-1.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/QBZ95-1_Assault_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "R93": {
+    "src": "./assets/weapons/r93.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/R93_Sniper_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SCAR-H": {
+    "src": "./assets/weapons/scar-h.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SCAR-H_Battle_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SMG-45": {
+    "src": "./assets/weapons/smg-45.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SMG-45_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SR-25": {
+    "src": "./assets/weapons/sr-25.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SR-25_Marksman_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "SVD": {
+    "src": "./assets/weapons/svd.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/SVD_Sniper_Rifle.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "UZI": {
+    "src": "./assets/weapons/uzi.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/UZI_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "Vityaz": {
+    "src": "./assets/weapons/vityaz.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/Vityaz_Submachine_Gun.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "K437": {
+    "src": "./assets/weapons/k437.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/K437.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "93R": {
+    "src": "./assets/weapons/93r.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/93R.webp",
+    "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  }
+}
