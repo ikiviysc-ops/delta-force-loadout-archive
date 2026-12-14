@@ -348,5 +348,145 @@
     "height": 400,
     "sourceUrl": "https://mlyamknqwbeuqsmlmics.supabase.co/storage/v1/object/public/df-weapons/93R.webp",
     "sourcePage": "https://fpsmeta.gg/delta-force-meta"
+  },
+  "AR-57": {
+    "src": "./assets/weapons/ar-57.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/AR57.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
+  },
+  "MK4": {
+    "src": "./assets/weapons/mk4.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MK4.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "MK47": {
+    "src": "./assets/weapons/mk47.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MK47.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "KC17": {
+    "src": "./assets/weapons/kc17.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/KC17.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "QCQ171": {
+    "src": "./assets/weapons/qcq171.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/QCQ171.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "Thompson": {
+    "src": "./assets/weapons/thompson.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/Thompson.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "QJB201": {
+    "src": "./assets/weapons/qjb201.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/QJB201.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "AKS-74U": {
+    "src": "./assets/weapons/aks-74u.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AKS-74U.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "MCX LT": {
+    "src": "./assets/weapons/mcx-lt.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MCX_20LT.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "RM277": {
+    "src": "./assets/weapons/rm277.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/RM277.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
+  },
+  "MDR": {
+    "src": "./assets/weapons/mdr.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/MDR.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "SR9": {
+    "src": "./assets/weapons/sr9.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/sr9.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
+  },
+  "AN-94": {
+    "src": "./assets/weapons/an-94.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/AN-94.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "Lever Action Rifle": {
+    "src": "./assets/weapons/lever-action-rifle.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/marlin.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
+  },
+  "M82": {
+    "src": "./assets/weapons/m82.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/M82.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
+  },
+  "FS-12": {
+    "src": "./assets/weapons/fs-12.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/FS-12.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "725 Double-Barrel": {
+    "src": "./assets/weapons/725-double-barrel.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/725-Double-Barrel.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  ".357 Revolver": {
+    "src": "./assets/weapons/357-revolver.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://ik.imagekit.io/DeltaForceBuilds/delta-force-builds/.357_20Revolver.png",
+    "sourcePage": "https://delta-force-builds.onrender.com/"
+  },
+  "SVCH": {
+    "src": "./assets/weapons/svch.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/SVCH.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
+  },
+  "Compound Bow": {
+    "src": "./assets/weapons/compound-bow.webp",
+    "width": 960,
+    "height": 400,
+    "sourceUrl": "https://cdn.dfgqm.com/compound-bow.webp",
+    "sourcePage": "https://www.dfgqm.com/en/weapons"
   }
 }

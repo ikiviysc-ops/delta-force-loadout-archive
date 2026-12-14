@@ -10,22 +10,34 @@ from pathlib import Path
 import json
 import re
 import urllib.request
+from urllib.parse import urlparse
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'assets' / 'weapons'
 SOURCE_PAGE = 'https://fpsmeta.gg/delta-force-meta'
+COMMUNITY_SOURCE_PAGE = 'https://delta-force-builds.onrender.com/'
+
+
+def source_page_for(source):
+    host = urlparse(source).netloc
+    if host == 'ik.imagekit.io':
+        return COMMUNITY_SOURCE_PAGE
+    if host == 'cdn.dfgqm.com':
+        return 'https://www.dfgqm.com/en/weapons'
+    return SOURCE_PAGE
 
 
 def sync(item):
     name, source = item
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
     dest = DEST / f'{slug}.webp'
+    source_page = source_page_for(source)
     if not dest.exists():
         request = urllib.request.Request(source, headers={
             'User-Agent': 'Mozilla/5.0',
-            'Referer': SOURCE_PAGE,
+            'Referer': source_page,
         })
         with urllib.request.urlopen(request, timeout=35) as response:
             image = Image.open(BytesIO(response.read())).convert('RGBA')
@@ -33,7 +45,11 @@ def sync(item):
         if not bounds:
             raise ValueError(f'Empty image: {name}')
         image = image.crop(bounds)
-        image.thumbnail((880, 330), Image.Resampling.LANCZOS)
+        scale = min(2, 880 / image.width, 330 / image.height)
+        if scale > 1:
+            image = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
+        else:
+            image.thumbnail((880, 330), Image.Resampling.LANCZOS)
         canvas = Image.new('RGBA', (960, 400))
         canvas.alpha_composite(image, ((960 - image.width) // 2, (400 - image.height) // 2))
         canvas.save(dest, 'WEBP', quality=85, method=6)
@@ -42,7 +58,7 @@ def sync(item):
         'width': 960,
         'height': 400,
         'sourceUrl': source,
-        'sourcePage': SOURCE_PAGE,
+        'sourcePage': source_page,
     }
 
 

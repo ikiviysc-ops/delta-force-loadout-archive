@@ -21,8 +21,20 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-topline">
+        <p class="eyebrow"><span class="eyebrow-mark"></span> IKIVIY <span class="eyebrow-divider">/</span> DF</p>
+        <div class="hero-counts" aria-label="图鉴收录统计">
+          <span class="count-item"><strong id="stat-builds">—</strong><small>套方案</small></span>
+          <span class="count-item"><strong id="stat-weapons">—</strong><small>把枪械</small></span>
+          <span class="count-item"><strong>04</strong><small>类图鉴</small></span>
+        </div>
+        <label class="mode-picker edge-control">
+          <span class="visually-hidden">选择改枪码表</span>
+          <select id="mode-filter" aria-label="选择改枪码表"></select>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+        </label>
+      </div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-mark"></span> IKIVIY <span class="eyebrow-divider">/</span> DELTA FORCE</p>
         <h1 id="hero-title"><span class="hero-brand-name">IKIVIY</span><span class="hero-title-main">三角洲最全改枪码</span></h1>
         <p class="hero-description">快速检索实战配置，切换方案后直接复制改枪码。</p>
         <div class="hero-live"><i aria-hidden="true"></i><strong>实时更新</strong><span>新配装持续收录</span></div>
@@ -31,15 +43,10 @@
         <div class="stage-grid" aria-hidden="true"></div>
         <div class="stage-ring stage-ring-one" aria-hidden="true"></div><div class="stage-ring stage-ring-two" aria-hidden="true"></div>
         <span class="stage-cross stage-cross-a" aria-hidden="true"></span><span class="stage-cross stage-cross-b" aria-hidden="true"></span>
-        <img class="stage-weapon" src="./assets/weapons/k416.webp" alt="" width="960" height="400" fetchpriority="high">
+        <div class="stage-weapon-wrap"><img class="stage-weapon" src="./assets/weapons/k416.webp" alt="K416 游戏枪械渲染图" width="960" height="400" fetchpriority="high"></div>
         <div class="stage-scanline" aria-hidden="true"></div>
-        <span class="stage-label stage-label-top">FIELD / 01</span><span class="stage-label stage-label-bottom">K416 <i>·</i> SYSTEM READY</span>
+        <span class="stage-label stage-label-top">ARMORY / LIVE</span><span class="stage-label stage-label-bottom" id="stage-caption">K416 <i>·</i> SYSTEM READY</span>
       </div>
-      <aside class="hero-counts" aria-label="图鉴收录统计">
-        <div class="count-row"><span class="count-index">01</span><strong id="stat-builds">—</strong><span>改装方案</span></div>
-        <div class="count-row"><span class="count-index">02</span><strong id="stat-weapons">—</strong><span>种枪械</span></div>
-        <div class="count-row"><span class="count-index">03</span><strong>04</strong><span>作战分类</span></div>
-      </aside>
     </section>
 
     <section id="armory" class="armory-section" aria-labelledby="armory-title">
@@ -48,25 +55,23 @@
         <span class="section-side-note">按枪械浏览 · 筛选后复制</span>
       </div>
 
-      <nav class="mode-tabs" id="mode-tabs" aria-label="作战分类"></nav>
-
       <div class="filter-panel">
         <form id="search-form" class="search-box" role="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
           <label class="visually-hidden" for="search-input">搜索枪械、改装方案或改枪码</label>
           <input class="search-input" id="search-input" type="search" enterkeyhint="search" placeholder="搜索枪械、改装方案或改枪码" autocomplete="off">
           <button class="search-clear" id="search-clear" type="button" aria-label="清空搜索">×</button>
-          <button class="search-submit" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>搜索</span></button>
+          <button class="search-submit edge-control" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>搜索</span></button>
         </form>
         <div class="select-wrap custom-select-wrap" id="category-select-wrap">
           <select id="category-filter" class="native-select-source" aria-hidden="true" tabindex="-1"><option value="all">全部类型</option></select>
-          <button class="custom-select-trigger" type="button" data-select="category" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">枪械类型</span><span class="select-current" data-current>全部类型</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
+          <button class="custom-select-trigger edge-control" type="button" data-select="category" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">枪械类型</span><span class="select-current" data-current>全部类型</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
         </div>
         <div class="select-wrap custom-select-wrap tier-select" id="tier-select-wrap">
           <select id="tier-filter" class="native-select-source" aria-hidden="true" tabindex="-1"><option value="all">全部评级</option></select>
-          <button class="custom-select-trigger" type="button" data-select="tier" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">改枪评级</span><span class="select-current" data-current>全部评级</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
+          <button class="custom-select-trigger edge-control" type="button" data-select="tier" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">改枪评级</span><span class="select-current" data-current>全部评级</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
         </div>
-        <button class="favorites-filter" id="favorites-filter" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>收藏</span><b id="favorite-count">0</b></button>
+        <button class="favorites-filter edge-control" id="favorites-filter" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>收藏</span><b id="favorite-count">0</b></button>
       </div>
 
       <div class="results-bar"><p id="results-summary" aria-live="polite">载入方案中…</p><button class="reset-button" id="reset-filters" type="button"><span>重置筛选</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5V2l-2 2a5.5 5.5 0 1 0 2.35 5.4M13 2H10"/></svg></button></div>
@@ -75,7 +80,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8"/></svg></span><span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span></a><div class="footer-right"><span>方案源自公开分享表格</span><a href="https://fpsmeta.gg/delta-force-meta" target="_blank" rel="noreferrer">枪械图像：FPSMeta ↗</a><a href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始改枪码 ↗</a></div></footer>
+  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8"/></svg></span><span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span></a><div class="footer-right"><span>方案源自公开分享表格</span><a href="https://fpsmeta.gg/delta-force-meta" target="_blank" rel="noreferrer">枪械图像：FPSMeta ↗</a><a href="https://delta-force-builds.onrender.com/" target="_blank" rel="noreferrer">图片来源：Delta Force Builds ↗</a><a href="https://www.dfgqm.com/en/weapons" target="_blank" rel="noreferrer">图片来源：DFGQM ↗</a><a href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始改枪码 ↗</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
