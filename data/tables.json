@@ -4,5 +4,11 @@
     "name": "刀仔 · 三角洲改装方案表",
     "dataUrl": "./data/builds.json",
     "sourceUrl": "https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl"
+  },
+  {
+    "id": "tbl_02945b7c4806de6d",
+    "name": "武器大师地板的改枪码合集",
+    "dataUrl": "./data/tables/tbl_02945b7c4806de6d.json",
+    "sourceUrl": "https://www.kdocs.cn/l/cjTRH8Q8lsOm"
   }
 ]

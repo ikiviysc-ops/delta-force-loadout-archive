@@ -140,6 +140,20 @@ const base = process.env.IKIVIY_TEST_URL || 'http://127.0.0.1:4173/';
     assert.equal(titleStyle.text, '三角洲改枪码图鉴');
     assert.ok(titleStyle.fontSize >= 50, `desktop hero heading is enlarged: ${titleStyle.fontSize}px`);
 
+    const staticContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+    await staticContext.route('**/api/**', route => route.abort());
+    const staticPage = await staticContext.newPage();
+    staticPage.on('pageerror', error => errors.push(error.message));
+    await staticPage.goto(base, { waitUntil: 'networkidle', timeout: 20000 });
+    await staticPage.waitForSelector('.build-card', { timeout: 10000 });
+    await staticPage.locator('#source-picker-trigger').click();
+    const staticSources = staticPage.locator('#select-popover [role="option"]');
+    assert.equal(await staticSources.count(), 2, 'static Pages package the default table and preloaded KDocs snapshot without an API');
+    await staticSources.filter({ hasText: '武器大师地板的改枪码合集' }).click();
+    await staticPage.waitForFunction(() => document.querySelector('#results-summary').innerText.includes('/ 222 套方案'));
+    assert.equal(await staticPage.locator('.build-card').count(), 63, 'preloaded KDocs snapshot loads directly from the static repository');
+    await staticContext.close();
+
     const phoneContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'dark', reducedMotion: 'no-preference' });
     const phone = await phoneContext.newPage();
     phone.on('pageerror', error => errors.push(error.message));

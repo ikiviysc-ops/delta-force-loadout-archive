@@ -1,0 +1,4112 @@
+[
+  {
+    "id": "847df3f305577a150d67",
+    "weapon": "AN94",
+    "code": "6LQSCT408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "0ef676d8923f4ba15eae",
+    "weapon": "汤姆逊",
+    "code": "6L6EE1C07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "18W"
+  },
+  {
+    "id": "b76bdb8c821ba7748306",
+    "weapon": "SVCH",
+    "code": "6LK4HBC07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "55W"
+  },
+  {
+    "id": "39c6c49747ca11567365",
+    "weapon": "M250",
+    "code": "6JO0GI004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "30W"
+  },
+  {
+    "id": "d6c5ce61a3373c9a703e",
+    "weapon": "AN94",
+    "code": "6LQSDGS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "601a865fa83ee7c83fb2",
+    "weapon": "汤姆逊",
+    "code": "6L6EE3C07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "37W"
+  },
+  {
+    "id": "4bddb2786e15d949fc28",
+    "weapon": "SVCH",
+    "code": "6LK4H5407OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改2/4",
+    "tier": "",
+    "price": "58W"
+  },
+  {
+    "id": "ff6e18a2c65835be39d5",
+    "weapon": "M250",
+    "code": "6JO0GKO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "半改",
+    "tier": "",
+    "price": "45W"
+  },
+  {
+    "id": "f8c89c4e4a77be0f3fd0",
+    "weapon": "AN94",
+    "code": "6LQSC5408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改火控",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "f497cdc608b122465029",
+    "weapon": "汤姆逊",
+    "code": "6L6FQE40F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改",
+    "tier": "",
+    "price": "58W"
+  },
+  {
+    "id": "cd567eb990e486241329",
+    "weapon": "M14",
+    "code": "6JO03M404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "190bc2fc8337f3177e8d",
+    "weapon": "M250",
+    "code": "6JO0GMO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "85W"
+  },
+  {
+    "id": "cc24a4729f9f88b318eb",
+    "weapon": "AN94",
+    "code": "6LQSCKG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "1d5753ec108b1fd47c94",
+    "weapon": "汤姆逊",
+    "code": "6LK5HTC07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改双修",
+    "tier": "",
+    "price": "67W"
+  },
+  {
+    "id": "66a8cb993eb2dffd51fd",
+    "weapon": "M14",
+    "code": "6JO03N804LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "42W"
+  },
+  {
+    "id": "3dffa79a9d6da15f954c",
+    "weapon": "M250",
+    "code": "6JO0GP404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "低倍",
+    "tier": "",
+    "price": "77W"
+  },
+  {
+    "id": "96d7a48be78b4751f536",
+    "weapon": "AN94",
+    "code": "6LSEB4K07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "双修",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "f28daa3ffbb7a16d9ab9",
+    "weapon": "QCQ171",
+    "code": "6JNVMKC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "28W"
+  },
+  {
+    "id": "a3e5cff6a8efd8244ada",
+    "weapon": "M14",
+    "code": "6JO03RS04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "半改红点",
+    "tier": "",
+    "price": "44W"
+  },
+  {
+    "id": "43c594063219802c1137",
+    "weapon": "M250",
+    "code": "6LQSLNG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "新套件",
+    "tier": "",
+    "price": "68W"
+  },
+  {
+    "id": "ae2f35a0cd4a54026e98",
+    "weapon": "MDR",
+    "code": "6L6EHVO07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "24W"
+  },
+  {
+    "id": "25d2fa382c4dc2467016",
+    "weapon": "QCQ171",
+    "code": "6JNVMOG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "63W"
+  },
+  {
+    "id": "f3e65612fb6b0834adfe",
+    "weapon": "M14",
+    "code": "6L6F2JS0F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "80W"
+  },
+  {
+    "id": "2fc713d8c33eaa892b0c",
+    "weapon": "PKM",
+    "code": "6JO0GSG04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "19W"
+  },
+  {
+    "id": "a8804637994be3ce6b14",
+    "weapon": "MDR",
+    "code": "6L6EI9007OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "39W"
+  },
+  {
+    "id": "c5077602c77334e7f2e1",
+    "weapon": "MP7",
+    "code": "6JNVNHK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版腰射",
+    "tier": "",
+    "price": "20W"
+  },
+  {
+    "id": "f3b7d0afe39e7823b082",
+    "weapon": "M14",
+    "code": "6JO04JK04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "67W"
+  },
+  {
+    "id": "9b62bff0ab86ae7a7614",
+    "weapon": "PKM",
+    "code": "6JO0H1G04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "半改",
+    "tier": "",
+    "price": "26W"
+  },
+  {
+    "id": "2d415edf7829ef287af8",
+    "weapon": "MDR",
+    "code": "6L6EHHK07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "38W"
+  },
+  {
+    "id": "f3bd392f90d8cd14f217",
+    "weapon": "MP7",
+    "code": "6L6F5RK0F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "62W"
+  },
+  {
+    "id": "b3f3443e0ec98a62d279",
+    "weapon": "M14",
+    "code": "6JO04PC04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改消音",
+    "tier": "",
+    "price": "76W"
+  },
+  {
+    "id": "47d899d7275875425f82",
+    "weapon": "PKM",
+    "code": "6LQSOAG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "腰射新套件",
+    "tier": "",
+    "price": "38W"
+  },
+  {
+    "id": "f5507e9713ec2b570314",
+    "weapon": "MDR",
+    "code": "6L6EFTC07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改两倍",
+    "tier": "",
+    "price": "57W"
+  },
+  {
+    "id": "23efb531878ae8030230",
+    "weapon": "MP7",
+    "code": "6JNVNSS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改全能",
+    "tier": "",
+    "price": "72W"
+  },
+  {
+    "id": "70a50ff2f437075e579e",
+    "weapon": "PKM",
+    "code": "6JO0HCK04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "60W"
+  },
+  {
+    "id": "791753e3833d5ad1b905",
+    "weapon": "MDR",
+    "code": "6L6EGUS07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "62W"
+  },
+  {
+    "id": "1ccb057c0805cdc49180",
+    "weapon": "MP7",
+    "code": "6JNVO8O08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "开镜移速",
+    "tier": "",
+    "price": "48W"
+  },
+  {
+    "id": "38b6fe93b0bff2db8659",
+    "weapon": "M700",
+    "code": "6JO04UG04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "栓狙",
+    "tier": "",
+    "price": "29W"
+  },
+  {
+    "id": "8e916ccef3272f83fa7d",
+    "weapon": "PKM",
+    "code": "6JO0HG804LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "59W"
+  },
+  {
+    "id": "6e17480e0773e5372352",
+    "weapon": "RM277",
+    "code": "6KFCC1K08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "20W"
+  },
+  {
+    "id": "26cb6f9bc68b6d081b9f",
+    "weapon": "勇士",
+    "code": "6JNVOBS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版腰射",
+    "tier": "",
+    "price": "23W"
+  },
+  {
+    "id": "0e38abb1ef337282977f",
+    "weapon": "M700",
+    "code": "6JO05B804LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "栓狙秒开镜",
+    "tier": "",
+    "price": "46W"
+  },
+  {
+    "id": "c4876557a75af5533949",
+    "weapon": "PKM",
+    "code": "6JO0HKO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "20W"
+  },
+  {
+    "id": "07e19d35aba47c336a08",
+    "weapon": "RM277",
+    "code": "6KFCCL408QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "38W"
+  },
+  {
+    "id": "79340cfd229a71ff5e5c",
+    "weapon": "勇士",
+    "code": "6JNVOE408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版开镜",
+    "tier": "",
+    "price": "14W"
+  },
+  {
+    "id": "f2501432fef22b039b63",
+    "weapon": "M700",
+    "code": "6JO05ES04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "栓狙初速快",
+    "tier": "",
+    "price": "54W"
+  },
+  {
+    "id": "2da1addae85e042cfb57",
+    "weapon": "PKM",
+    "code": "6JO0HMO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "44W"
+  },
+  {
+    "id": "f062a2eb422d46a1131b",
+    "weapon": "RM277",
+    "code": "6KFCDT008QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "55W"
+  },
+  {
+    "id": "1a024b78822e4d6f6cd4",
+    "weapon": "勇士",
+    "code": "6JNVOPK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "53W"
+  },
+  {
+    "id": "91bc35faf724e566f19e",
+    "weapon": "M700",
+    "code": "6L6EQ800F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "半自动连狙",
+    "tier": "",
+    "price": "43W"
+  },
+  {
+    "id": "5b1048fcb6dd6a9dd68c",
+    "weapon": "PKM",
+    "code": "6JO0J6404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "全能版",
+    "tier": "",
+    "price": "58W"
+  },
+  {
+    "id": "6004644d0c959406a17d",
+    "weapon": "RM277",
+    "code": "6KFCDOK08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改3.5倍",
+    "tier": "",
+    "price": "52W"
+  },
+  {
+    "id": "fc7245fbe5511b069ea3",
+    "weapon": "SR-3M",
+    "code": "6JNVOU808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "23W"
+  },
+  {
+    "id": "513497713cedb3e2a60c",
+    "weapon": "M700",
+    "code": "6L6EOAG0F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "全自动2/4",
+    "tier": "",
+    "price": "46W"
+  },
+  {
+    "id": "da459b1e41ce4d77f344",
+    "weapon": "PKM",
+    "code": "6JO0J8O04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "红点高速",
+    "tier": "",
+    "price": "56W"
+  },
+  {
+    "id": "3a3c19b6177ca305a810",
+    "weapon": "AR-57",
+    "code": "6JOFC1S07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "腰射100",
+    "tier": "",
+    "price": "20W"
+  },
+  {
+    "id": "703d4d3b6be40cac4be5",
+    "weapon": "SR-3M",
+    "code": "6JNVOVS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版腰射",
+    "tier": "",
+    "price": "18W"
+  },
+  {
+    "id": "945cf027effd1ebfae71",
+    "weapon": "M700",
+    "code": "6L6EP9C0F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "全自动红点",
+    "tier": "",
+    "price": "47W"
+  },
+  {
+    "id": "9be9c71ea67cd2300811",
+    "weapon": "PKM",
+    "code": "6JO0JB004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "100稳固",
+    "tier": "",
+    "price": "46W"
+  },
+  {
+    "id": "2e3e6b75a5aa033f95a4",
+    "weapon": "AR-57",
+    "code": "6JNV7PC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "24W"
+  },
+  {
+    "id": "4f7556d795703d79f686",
+    "weapon": "SR-3M",
+    "code": "6JNVP5G08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改全能",
+    "tier": "",
+    "price": "32W"
+  },
+  {
+    "id": "a329b02f1db10d24f4e4",
+    "weapon": "PSG-1",
+    "code": "6JO062G04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "de30617f9f76a8e137c3",
+    "weapon": "M249",
+    "code": "6JO0JI404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "22W"
+  },
+  {
+    "id": "10fa82d2372f0fd3ffa2",
+    "weapon": "AR-57",
+    "code": "6JNV8GO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "39W"
+  },
+  {
+    "id": "7d385f25535efc2591a0",
+    "weapon": "SR-3M",
+    "code": "6JNVP7O08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "52W"
+  },
+  {
+    "id": "5bf2ad959ed793947232",
+    "weapon": "PSG-1",
+    "code": "6JO06C804LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改",
+    "tier": "",
+    "price": "56W"
+  },
+  {
+    "id": "ac932d7f16ef34652db3",
+    "weapon": "M249",
+    "code": "6M80DOO07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "半改",
+    "tier": "",
+    "price": "29W"
+  },
+  {
+    "id": "e40f32d7ccce64d66c5e",
+    "weapon": "AR-57",
+    "code": "6JNV94008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "双修",
+    "tier": "",
+    "price": "56W"
+  },
+  {
+    "id": "8d175aab88bbd633e4b9",
+    "weapon": "SR-3M",
+    "code": "6JNVPHC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "双修版",
+    "tier": "",
+    "price": "58W"
+  },
+  {
+    "id": "5abfc4d6b83e35f1e2df",
+    "weapon": "SVD",
+    "code": "6JO06LK04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "b4e363b3865f32aaab91",
+    "weapon": "M249",
+    "code": "6JO0JP004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "满改两倍",
+    "tier": "",
+    "price": "39W"
+  },
+  {
+    "id": "c02d240bc88b82212ec9",
+    "weapon": "AR-57",
+    "code": "6JNVA9008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改两倍",
+    "tier": "",
+    "price": "63W"
+  },
+  {
+    "id": "1c31f520406f7dc88607",
+    "weapon": "SR-3M",
+    "code": "6JNVPK808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "54W"
+  },
+  {
+    "id": "9b6efba8c91bf9101e5d",
+    "weapon": "SVD",
+    "code": "6JO06Q004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "60W"
+  },
+  {
+    "id": "1316493d55a0b039fe84",
+    "weapon": "AR-57",
+    "code": "6JNVAH008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "66W"
+  },
+  {
+    "id": "fed2d57c49e1b6481983",
+    "weapon": "SMG-45",
+    "code": "6JO1F6007OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版开镜",
+    "tier": "",
+    "price": "12W"
+  },
+  {
+    "id": "566f89eb7b3d2c96a8e6",
+    "weapon": "SVD",
+    "code": "6K40NRG07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "开镜最快",
+    "tier": "",
+    "price": "41W"
+  },
+  {
+    "id": "e351d7a9a82a32324765",
+    "weapon": "MCX-LT",
+    "code": "6JNVAS008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "长管青春版",
+    "tier": "",
+    "price": "25W"
+  },
+  {
+    "id": "14640c77f7d683fd1e00",
+    "weapon": "SMG-45",
+    "code": "6JNV51S08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "半改",
+    "tier": "",
+    "price": "26W"
+  },
+  {
+    "id": "e55e6cd9001304102274",
+    "weapon": "SVD",
+    "code": "6JO06VS04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "24W"
+  },
+  {
+    "id": "6c1d44ffc3165dffdc1a",
+    "weapon": "MCX-LT",
+    "code": "6JNVAU808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "短管青春版",
+    "tier": "",
+    "price": "29W"
+  },
+  {
+    "id": "119700b17fa0972ca8d3",
+    "weapon": "SMG-45",
+    "code": "6JNV5F408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "性价比腰射",
+    "tier": "",
+    "price": "20W"
+  },
+  {
+    "id": "4ffd425381424fac1406",
+    "weapon": "SVD",
+    "code": "6JO074S04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改",
+    "tier": "",
+    "price": "51W"
+  },
+  {
+    "id": "37a592a448f75beab45f",
+    "weapon": "S12K",
+    "code": "6JO0LMK04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "霰弹枪",
+    "style": "撞火全自动腰射",
+    "tier": "",
+    "price": "32W"
+  },
+  {
+    "id": "08e3281c00d409366c75",
+    "weapon": "MCX-LT",
+    "code": "6LQSMI008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "短管半改",
+    "tier": "",
+    "price": "40W"
+  },
+  {
+    "id": "1ced21dda729a3fb6c40",
+    "weapon": "SMG-45",
+    "code": "6JNV5PG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "54W"
+  },
+  {
+    "id": "dbef45a274d1781ebcf8",
+    "weapon": "VSS",
+    "code": "6JO07BC04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "66W"
+  },
+  {
+    "id": "bc79467bfb0d6fc0fb2d",
+    "weapon": "MCX-LT",
+    "code": "6JNVB9K08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "无枪管腰射",
+    "tier": "",
+    "price": "50W"
+  },
+  {
+    "id": "cd4a46c5d26896dc98b2",
+    "weapon": "SMG-45",
+    "code": "6JNV69S08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改双修",
+    "tier": "",
+    "price": "57W"
+  },
+  {
+    "id": "599824522e774451523b",
+    "weapon": "SR-25",
+    "code": "6JO07QC04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "短管速射",
+    "tier": "",
+    "price": "81W"
+  },
+  {
+    "id": "f4f00a5013fc219e3efe",
+    "weapon": "M1014",
+    "code": "6JO0LQ004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "霰弹枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "32W"
+  },
+  {
+    "id": "3304bd002b4c47680f94",
+    "weapon": "MCX-LT",
+    "code": "6JNVBHO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "短管满改",
+    "tier": "",
+    "price": "54W"
+  },
+  {
+    "id": "b1076d1ec644214654e1",
+    "weapon": "SMG-45",
+    "code": "6JNV6KO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "70W"
+  },
+  {
+    "id": "9c29ddb563b60d7534cc",
+    "weapon": "SR-25",
+    "code": "6JO080C04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改",
+    "tier": "",
+    "price": "91W"
+  },
+  {
+    "id": "172ec137fd08616078be",
+    "weapon": "725",
+    "code": "6JO0LTO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "霰弹枪",
+    "style": "腰射喷",
+    "tier": "",
+    "price": "8W"
+  },
+  {
+    "id": "7ad37bafa86c5733b95d",
+    "weapon": "MCX-LT",
+    "code": "6JNVBRO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "长管火控",
+    "tier": "",
+    "price": "55W"
+  },
+  {
+    "id": "8f04542fd31d8a435542",
+    "weapon": "野牛",
+    "code": "6JNVQCG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "粑粑枪",
+    "tier": "",
+    "price": "7W"
+  },
+  {
+    "id": "15464ae2615f2ac386d6",
+    "weapon": "SR-25",
+    "code": "6LQSKRS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "新套件红点",
+    "tier": "",
+    "price": "74W"
+  },
+  {
+    "id": "3ef298ef60baf26ebe2e",
+    "weapon": "725",
+    "code": "6JO0LV404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "霰弹枪",
+    "style": "开镜莽侠",
+    "tier": "",
+    "price": "15W"
+  },
+  {
+    "id": "aa71c6d29874eed31e9b",
+    "weapon": "MK47",
+    "code": "6JNVC5808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "25bd98a9d96725514cbf",
+    "weapon": "野牛",
+    "code": "6JNVQSS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改带爆闪",
+    "tier": "",
+    "price": "55W"
+  },
+  {
+    "id": "60ac90cc5dcaa586cb9a",
+    "weapon": "SR-25",
+    "code": "6LQSKC408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "新套件2/4",
+    "tier": "",
+    "price": "70W"
+  },
+  {
+    "id": "cc4c49bd504cd8375152",
+    "weapon": "93R",
+    "code": "6JO0M2C04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "15W"
+  },
+  {
+    "id": "ed3ba296ad286c5ec99d",
+    "weapon": "MK47",
+    "code": "6JNVC7808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "54W"
+  },
+  {
+    "id": "b2843255f241185967e4",
+    "weapon": "UZI",
+    "code": "6JNVR3C08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "12W"
+  },
+  {
+    "id": "43879792f9422df5f256",
+    "weapon": "R93",
+    "code": "6JO086G04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "22W"
+  },
+  {
+    "id": "781380fb069d54174e18",
+    "weapon": "G18",
+    "code": "6JO0M4O04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "12W"
+  },
+  {
+    "id": "a453555ffa808f4fa44f",
+    "weapon": "MK47",
+    "code": "6JNVCAO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "纯腰射",
+    "tier": "",
+    "price": "77W"
+  },
+  {
+    "id": "8823c0fa2f28c9a629c9",
+    "weapon": "Vector",
+    "code": "6JNVRDC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "腰射版",
+    "tier": "",
+    "price": "57W"
+  },
+  {
+    "id": "6be61970dcc3966e3d95",
+    "weapon": "SV-98",
+    "code": "6JO08A004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "23W"
+  },
+  {
+    "id": "1912dbde979659dbd191",
+    "weapon": "沙鹰",
+    "code": "6JO0M7404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "7W"
+  },
+  {
+    "id": "95c1ce877275d6bb7136",
+    "weapon": "MK47",
+    "code": "6JNVCCK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "全能版",
+    "tier": "",
+    "price": "77W"
+  },
+  {
+    "id": "e5909020f1d2ba43e13c",
+    "weapon": "Vector",
+    "code": "6JNVRIG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "开镜",
+    "tier": "",
+    "price": "51W"
+  },
+  {
+    "id": "f44d9fd4c4a9f0713f18",
+    "weapon": "AWM",
+    "code": "6JO08HO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "初速快",
+    "tier": "",
+    "price": "96W"
+  },
+  {
+    "id": "bc28d37a87b1412edbde",
+    "weapon": "沙鹰",
+    "code": "6JO0MFO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "满改",
+    "tier": "",
+    "price": "17W"
+  },
+  {
+    "id": "0feaf874cdf20f20cc7c",
+    "weapon": "MK47",
+    "code": "6JNVCE408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改二倍",
+    "tier": "",
+    "price": "89W"
+  },
+  {
+    "id": "8c0d65895e092875dae9",
+    "weapon": "P90",
+    "code": "6JNVRMO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "15W"
+  },
+  {
+    "id": "aed5cf1364a08cf60f0a",
+    "weapon": "AWM",
+    "code": "6JO0F8K07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "真半改AW",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "249e7f8dbe56f0711967",
+    "weapon": "沙鹰",
+    "code": "6JO0N0C04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "新枪管腰射",
+    "tier": "",
+    "price": "10W"
+  },
+  {
+    "id": "d58959b30c4efb5b4167",
+    "weapon": "MK47",
+    "code": "6JNVCGG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "75W"
+  },
+  {
+    "id": "905d00b5b71b9cb22b84",
+    "weapon": "P90",
+    "code": "6JNVRPK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "新枪管",
+    "tier": "",
+    "price": "38W"
+  },
+  {
+    "id": "91b952a160be90bf1a2c",
+    "weapon": "AWM",
+    "code": "6JO0FKS04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "开镜快",
+    "tier": "",
+    "price": "82W"
+  },
+  {
+    "id": "3e8fae1f591f22342ff2",
+    "weapon": "沙鹰",
+    "code": "6JO0MOO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "新枪管眨眼",
+    "tier": "",
+    "price": "14W"
+  },
+  {
+    "id": "c82626af9a106aee491b",
+    "weapon": "KC17",
+    "code": "6JNVCRG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "25W"
+  },
+  {
+    "id": "612ecf959513d9fb5078",
+    "weapon": "P90",
+    "code": "6JNVRVC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改",
+    "tier": "",
+    "price": "42W"
+  },
+  {
+    "id": "86353abcd76d7daa0e18",
+    "weapon": "SKS",
+    "code": "6JO0FS404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "30W"
+  },
+  {
+    "id": "4d8408e173370acd9b67",
+    "weapon": "左轮",
+    "code": "6JO0NGK04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "三倍狙",
+    "tier": "",
+    "price": "30W"
+  },
+  {
+    "id": "83ce94d7b19f8e2538f5",
+    "weapon": "KC17",
+    "code": "6JNVD0008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "40W"
+  },
+  {
+    "id": "61172fd0ae5c8c6406ce",
+    "weapon": "MP5",
+    "code": "6JNVS1C08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版腰射",
+    "tier": "",
+    "price": "10W"
+  },
+  {
+    "id": "87427baed72199412c9a",
+    "weapon": "SKS",
+    "code": "6JO0G2404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "59W"
+  },
+  {
+    "id": "3cd905418e218b36e682",
+    "weapon": "弓",
+    "code": "6KFCODC08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "弓弩",
+    "style": "开镜",
+    "tier": "",
+    "price": "48W"
+  },
+  {
+    "id": "e2de3785d6c3a7932bf6",
+    "weapon": "KC17",
+    "code": "6JNVD1O08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改火控",
+    "tier": "",
+    "price": "76W"
+  },
+  {
+    "id": "e4a43d4de50254616727",
+    "weapon": "MP5",
+    "code": "6JNVS4008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "44W"
+  },
+  {
+    "id": "e7ac28fd03f522a525ea",
+    "weapon": "杠杆",
+    "code": "6JO0G6K04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "开镜",
+    "tier": "",
+    "price": "33W"
+  },
+  {
+    "id": "0c16b40fc88f816af95d",
+    "weapon": "弓",
+    "code": "6KFCOKK08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "弓弩",
+    "style": "腰射弓",
+    "tier": "",
+    "price": "44W"
+  },
+  {
+    "id": "1d81c460b9bd91fb58d9",
+    "weapon": "KC17",
+    "code": "6JOPRU808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "红点",
+    "tier": "",
+    "price": "72W"
+  },
+  {
+    "id": "68b07210f4f56ba3cb0b",
+    "weapon": "MK4",
+    "code": "6JNVS7408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "19W"
+  },
+  {
+    "id": "86d89cbf2299bf9631ce",
+    "weapon": "杠杆",
+    "code": "6JO0G7S04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "开镜",
+    "tier": "",
+    "price": "15W"
+  },
+  {
+    "id": "7c9ecc30e85915a9d90f",
+    "weapon": "FS-12",
+    "code": "6JO0NSG04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "霰弹枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "2854f31513e7b349b42a",
+    "weapon": "K437",
+    "code": "6JNVD8008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "23W"
+  },
+  {
+    "id": "1387d77a7f2c24ca2b5a",
+    "weapon": "MK4",
+    "code": "6JNVSU408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "全自动半改",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "aed0d0ea27f8dc7e45bc",
+    "weapon": "杠杆",
+    "code": "6JO0GAC04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "腰射",
+    "tier": "",
+    "price": "16W"
+  },
+  {
+    "id": "d1b4571db63dac1ad258",
+    "weapon": "M870",
+    "code": "6JO1N1007OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "霰弹枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "38W"
+  },
+  {
+    "id": "5807fb70bca4edb40f26",
+    "weapon": "K437",
+    "code": "6JNVDB408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "36W"
+  },
+  {
+    "id": "70e04788761437d07a79",
+    "weapon": "MK4",
+    "code": "6JNVS9C08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "全自动全能",
+    "tier": "",
+    "price": "57W"
+  },
+  {
+    "id": "e569521ff6ef95625c2e",
+    "weapon": "巴雷特",
+    "code": "6KGA7FO04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "初速最快",
+    "tier": "",
+    "price": "61W"
+  },
+  {
+    "id": "f9833290869fccfe0892",
+    "weapon": "M1911",
+    "code": "6JO1LUK07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "手枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": "12W"
+  },
+  {
+    "id": "0536a2eea3b05e2160ef",
+    "weapon": "K437",
+    "code": "6JNVDEK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "75W"
+  },
+  {
+    "id": "85db49ae11d0907dcf9e",
+    "weapon": "MK4",
+    "code": "6JNVSBO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "全能三连发",
+    "tier": "",
+    "price": "54W"
+  },
+  {
+    "id": "84e6ece2ef43082b4bb3",
+    "weapon": "巴雷特",
+    "code": "6L6EN180F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "狙击枪",
+    "style": "开镜最快",
+    "tier": "",
+    "price": "55W"
+  },
+  {
+    "id": "ed106187f93437a1c7ed",
+    "weapon": "K437",
+    "code": "6M22FFC07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改2/4",
+    "tier": "",
+    "price": "65W"
+  },
+  {
+    "id": "e2b89b84824364c47a35",
+    "weapon": "MK4",
+    "code": "6JNVSHO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "全自动红点",
+    "tier": "",
+    "price": "66W"
+  },
+  {
+    "id": "dd4ebd24279bb086dc80",
+    "weapon": "腾龙",
+    "code": "6JNVDPK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "腰射版",
+    "tier": "",
+    "price": "57W"
+  },
+  {
+    "id": "352e4c2e1cec9feca0b4",
+    "weapon": "MK4",
+    "code": "6L6F7IK0F542CJAQCGMQF",
+    "mode": "烽火地带",
+    "category": "冲锋枪",
+    "style": "全自动纯腰射",
+    "tier": "",
+    "price": "56W"
+  },
+  {
+    "id": "07c89f03f55fcfc6e9e7",
+    "weapon": "腾龙",
+    "code": "6JNVDRK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "26W"
+  },
+  {
+    "id": "0b629efea297c49b7ebb",
+    "weapon": "腾龙",
+    "code": "6KFCKF408QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改高速",
+    "tier": "",
+    "price": "33W"
+  },
+  {
+    "id": "d3ac95566ca795370eff",
+    "weapon": "腾龙",
+    "code": "6KFCJMO08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "高速两倍",
+    "tier": "",
+    "price": "50W"
+  },
+  {
+    "id": "8902225f611c60f1921f",
+    "weapon": "腾龙",
+    "code": "6JNVE2C08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "稳固三倍",
+    "tier": "",
+    "price": "50W"
+  },
+  {
+    "id": "bc1d934bfc8373cb3f9f",
+    "weapon": "腾龙",
+    "code": "6JNVE6O08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "39W"
+  },
+  {
+    "id": "ff34638417667986f558",
+    "weapon": "腾龙",
+    "code": "6JNVEA408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "双修",
+    "tier": "",
+    "price": "78W"
+  },
+  {
+    "id": "5d5674b8fa223d43c3ca",
+    "weapon": "腾龙",
+    "code": "6JNVEG008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "刺客四连发",
+    "tier": "",
+    "price": "78W"
+  },
+  {
+    "id": "cd59cbc2a037c322719b",
+    "weapon": "腾龙",
+    "code": "6JNVEJO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "75W"
+  },
+  {
+    "id": "bb219794e125ec5045b0",
+    "weapon": "CAR-15",
+    "code": "6JNVENC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "10W"
+  },
+  {
+    "id": "67b34b567e2313162a74",
+    "weapon": "CAR-15",
+    "code": "6JNVEOO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "腰射版",
+    "tier": "",
+    "price": "13W"
+  },
+  {
+    "id": "00d972681758e6071e20",
+    "weapon": "PTR-32",
+    "code": "6JNVEQG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "12W"
+  },
+  {
+    "id": "7df5bca10688c97b7e73",
+    "weapon": "PTR-32",
+    "code": "6JNVEVK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "27W"
+  },
+  {
+    "id": "82c31e401a99cf33e51a",
+    "weapon": "K437",
+    "code": "6LQTLTK0DMF55FBH2O220",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "金枪客版",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "ca646135ca1aacd98ea1",
+    "weapon": "G3",
+    "code": "6JNV6T008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "10W"
+  },
+  {
+    "id": "04b90ea10a027ed72137",
+    "weapon": "AN94",
+    "code": "6LQTMBS0DMF55FBH2O220",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "4bf6f24556841f6edb76",
+    "weapon": "G3",
+    "code": "6JNV6V808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "28W"
+  },
+  {
+    "id": "638d7f148be41d4b5443",
+    "weapon": "PKM",
+    "code": "6LQTMJG0DMF55FBH2O220",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "678ae35b173049e5294e",
+    "weapon": "G3",
+    "code": "6JNV72808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "43W"
+  },
+  {
+    "id": "4226a77e15049aaa4705",
+    "weapon": "SCAR-H",
+    "code": "6JNVF7008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "19W"
+  },
+  {
+    "id": "13b6b6bd56e1923b4df8",
+    "weapon": "SCAR-H",
+    "code": "6JNVF8G08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "34W"
+  },
+  {
+    "id": "9de977d88016d0233a71",
+    "weapon": "SCAR-H",
+    "code": "6JNVFF008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "61W"
+  },
+  {
+    "id": "ec8cf7e55e387f6c9a90",
+    "weapon": "AK-12",
+    "code": "6JNVFOG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "17W"
+  },
+  {
+    "id": "b069b6dea908dc37fa96",
+    "weapon": "AK-12",
+    "code": "6KFCL8C08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "35W"
+  },
+  {
+    "id": "5fed6e7ef4d8cfc4bf25",
+    "weapon": "PKM",
+    "code": "6JO02P804LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "机枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "b2be5da761b56c8870d6",
+    "weapon": "AK-12",
+    "code": "6JNVFQO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "55W"
+  },
+  {
+    "id": "eb82fdc866a6f0391c14",
+    "weapon": "AK-12",
+    "code": "6JNVG7O08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改火控",
+    "tier": "",
+    "price": "51W"
+  },
+  {
+    "id": "87a594035d0f5409ed8d",
+    "weapon": "SG-552",
+    "code": "6JNVGBC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "13W"
+  },
+  {
+    "id": "4bbcfdcbe57531aee1bb",
+    "weapon": "SG-552",
+    "code": "6JNVGI808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "26W"
+  },
+  {
+    "id": "bfc86cc354183eae3980",
+    "weapon": "SG-552",
+    "code": "6JNVGLG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改2/4",
+    "tier": "",
+    "price": "62W"
+  },
+  {
+    "id": "72a99b6976df25257188",
+    "weapon": "M14",
+    "code": "6JO02SG04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "射手步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "cd70b955b34a8359113a",
+    "weapon": "SG-552",
+    "code": "6JNVGNG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "64W"
+  },
+  {
+    "id": "d6ee8c2976ac44c6c437",
+    "weapon": "M7",
+    "code": "6JO02UK04LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "fe26cf0c2465eb54dfac",
+    "weapon": "M7",
+    "code": "6JNVGS408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "39W"
+  },
+  {
+    "id": "883631265d8d2067c9cb",
+    "weapon": "SG-552",
+    "code": "6JO033004LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "177c33908c0fe0a370a2",
+    "weapon": "M7",
+    "code": "6LU4B4G07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "62W"
+  },
+  {
+    "id": "0cdf7069b1a981fa827e",
+    "weapon": "SCAR-H",
+    "code": "6JO03A404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "ff2a5938d5f706336cd2",
+    "weapon": "M7",
+    "code": "6JNVH7S08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "85W"
+  },
+  {
+    "id": "50aaaab46d5aa9c3ccaf",
+    "weapon": "M7",
+    "code": "6KFHP6807OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改3.5倍",
+    "tier": "",
+    "price": "85W"
+  },
+  {
+    "id": "cc21c630aa9b142b1ec5",
+    "weapon": "M7",
+    "code": "6KAO6G407OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "9dfbd916c93a2894b57b",
+    "weapon": "AUG",
+    "code": "6JNVHG008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "丐版三倍",
+    "tier": "",
+    "price": "19W"
+  },
+  {
+    "id": "b7a1ee8851027a4dea1c",
+    "weapon": "AUG",
+    "code": "6JNVHR808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "23W"
+  },
+  {
+    "id": "e1b2b1e5706b53f2d3d6",
+    "weapon": "AUG",
+    "code": "6JNVI2G08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "31W"
+  },
+  {
+    "id": "52cfaa92bcd3b3546128",
+    "weapon": "SCAR-H",
+    "code": "6JO03I404LB33KGUMEVKJ",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "基础方案",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "6330224b4cc791580820",
+    "weapon": "AUG",
+    "code": "6JNVI7G08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "53W"
+  },
+  {
+    "id": "de0f123774e63cfaa3d2",
+    "weapon": "M16A4",
+    "code": "6JNVII808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "三倍",
+    "tier": "",
+    "price": "48W"
+  },
+  {
+    "id": "5bedc77bcd61d34e7618",
+    "weapon": "M16A4",
+    "code": "6JNVILS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "腰射三连发",
+    "tier": "",
+    "price": "27W"
+  },
+  {
+    "id": "7fad0f8d042ab40bb1ab",
+    "weapon": "K416",
+    "code": "6JNVIQC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "22W"
+  },
+  {
+    "id": "7b37d955b56d206096a5",
+    "weapon": "K416",
+    "code": "6JNVITK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "腰射",
+    "tier": "",
+    "price": "53W"
+  },
+  {
+    "id": "8a6c792efdf750fd115a",
+    "weapon": "K416",
+    "code": "6K2GRVG0B97T7MULLRJ3C",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "35W"
+  },
+  {
+    "id": "d59b4bba558fb8918338",
+    "weapon": "K416",
+    "code": "6JUDCBS07OULUBJA9PRPI",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改红点",
+    "tier": "",
+    "price": "48W"
+  },
+  {
+    "id": "c3d95048ad00ceb9f9db",
+    "weapon": "K416",
+    "code": "6JNVJPO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改火控",
+    "tier": "",
+    "price": "66W"
+  },
+  {
+    "id": "96bb9d54d3f63478527f",
+    "weapon": "ASH-12",
+    "code": "6JNVJTO08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "30W"
+  },
+  {
+    "id": "7a72f06bc1c03a3a4992",
+    "weapon": "ASH-12",
+    "code": "6JNVK0008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "满改腰射",
+    "tier": "",
+    "price": "60W"
+  },
+  {
+    "id": "ad83ecc42cc3df6cc3ae",
+    "weapon": "ASH-12",
+    "code": "6JNVK6408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "战斧二倍",
+    "tier": "",
+    "price": "50W"
+  },
+  {
+    "id": "b10bf221c724662b8376",
+    "weapon": "ASH-12",
+    "code": "6JNVK8C08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "战斗步枪",
+    "style": "长枪管二倍",
+    "tier": "",
+    "price": "50W"
+  },
+  {
+    "id": "ab0d3ce78181b834b9df",
+    "weapon": "AKS-74U",
+    "code": "6JNVKBK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "10W"
+  },
+  {
+    "id": "c8d4599f647365558a18",
+    "weapon": "QBZ-95",
+    "code": "6JNVKDK08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "17W"
+  },
+  {
+    "id": "c29834302b0ed8adb8c4",
+    "weapon": "QBZ-95",
+    "code": "6JNVKF008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改",
+    "tier": "",
+    "price": "36W"
+  },
+  {
+    "id": "bfd086f9780b772e522f",
+    "weapon": "AKM",
+    "code": "6JNVLK808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "20W"
+  },
+  {
+    "id": "0ea3b2135558830e9eda",
+    "weapon": "AKM",
+    "code": "6JNVLM008MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "腰射CS",
+    "tier": "",
+    "price": "25W"
+  },
+  {
+    "id": "6f593a5fa04b5daf7213",
+    "weapon": "AKM",
+    "code": "6JNVLN408MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "38W"
+  },
+  {
+    "id": "26c0f6198980a6d3e8cb",
+    "weapon": "AKM",
+    "code": "6KFCMES08QMG6NRUK6UQC",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改二倍",
+    "tier": "",
+    "price": "53W"
+  },
+  {
+    "id": "514ee6c5deee9701fdff",
+    "weapon": "M4A1",
+    "code": "6JNVLR808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "青春版",
+    "tier": "",
+    "price": "19W"
+  },
+  {
+    "id": "7a7cd7fe5c9a766f429b",
+    "weapon": "M4A1",
+    "code": "6JNVLSG08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改腰射",
+    "tier": "",
+    "price": "25W"
+  },
+  {
+    "id": "325ba8f1e33bc8da0200",
+    "weapon": "M4A1",
+    "code": "6JNVLTS08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "半改",
+    "tier": "",
+    "price": "36W"
+  },
+  {
+    "id": "972b2d36f9fd4f22af1d",
+    "weapon": "M4A1",
+    "code": "6JNVLVC08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "最强腰射",
+    "tier": "",
+    "price": "59W"
+  },
+  {
+    "id": "d1aa6872049c81ab6d98",
+    "weapon": "M4A1",
+    "code": "6JNVM7K08MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "满改三倍",
+    "tier": "",
+    "price": "59W"
+  },
+  {
+    "id": "47c144771180d99b622f",
+    "weapon": "M4A1",
+    "code": "6JNVMB808MRI19EV1VB6H",
+    "mode": "烽火地带",
+    "category": "突击步枪",
+    "style": "红点",
+    "tier": "",
+    "price": "65W"
+  },
+  {
+    "id": "f371636d2fe3d09388b5",
+    "weapon": "AN94",
+    "code": "6LQSERC08MRI19EV1VB6H",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30红点 30红点",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "00d58813d5964d671ae2",
+    "weapon": "汤姆逊",
+    "code": "6L6FGS40F542CJAQCGMQF",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "35发开镜 35发开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "3ba4ec72c7a2164cf3cf",
+    "weapon": "PKM",
+    "code": "6JO1A1O0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "75",
+    "tier": "",
+    "price": "75"
+  },
+  {
+    "id": "56e2330a104cdc04f2e6",
+    "weapon": "PSG-1",
+    "code": "6JO1BCK0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "射手步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "b9750822215fc4589683",
+    "weapon": "AN94",
+    "code": "6LQSF4G08MRI19EV1VB6H",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30两倍 30两倍",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "66836f09dd482e26c05e",
+    "weapon": "汤姆逊",
+    "code": "6L6FH840F542CJAQCGMQF",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "35发腰射 35发腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "2efcd284d0ae97937149",
+    "weapon": "PKM",
+    "code": "6LQSOAG08MRI19EV1VB6H",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "75腰射新套件 75腰射新套件",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "82cc28d4062f22296196",
+    "weapon": "M14",
+    "code": "6JO1BGS0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "射手步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "8338ad8ed26b2932d7ed",
+    "weapon": "MDR",
+    "code": "6L6FG180F542CJAQCGMQF",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "20",
+    "tier": "",
+    "price": "20"
+  },
+  {
+    "id": "2b69cce812bc97287bf0",
+    "weapon": "SR-3M",
+    "code": "6JO12300B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "45腰射 45腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "dbd4f10cdd2f74abfa3e",
+    "weapon": "M250",
+    "code": "6JO1A3G0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "75",
+    "tier": "",
+    "price": "75"
+  },
+  {
+    "id": "8fb301c2dcf18b6b8189",
+    "weapon": "S12K",
+    "code": "6JO1BJS0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "霰弹枪",
+    "style": "24",
+    "tier": "",
+    "price": "24"
+  },
+  {
+    "id": "e47655642079754a2867",
+    "weapon": "RM277",
+    "code": "6KFCVES08QMG6NRUK6UQC",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30红点 30红点",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "2539137aa36ca0e7eaea",
+    "weapon": "SR-3M",
+    "code": "6JO12400B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "45开镜 45开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "b653520eeaa8bc54c419",
+    "weapon": "M250",
+    "code": "6LQSHIK08MRI19EV1VB6H",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "125新套件 125新套件",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "57177638afbf68f3de12",
+    "weapon": "AWM",
+    "code": "6JO1BM80B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "狙击枪",
+    "style": "5",
+    "tier": "",
+    "price": "5"
+  },
+  {
+    "id": "6daebf872c1fd4d7f242",
+    "weapon": "RM277",
+    "code": "6KFCVNS08QMG6NRUK6UQC",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30两倍 30两倍",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "a104fc4a0d5beaa87085",
+    "weapon": "SR-3M",
+    "code": "6JO124O0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "45全能 45全能",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "dd9864e0243e7b089b81",
+    "weapon": "QJB201",
+    "code": "6JO1A4S0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "e4be84a050cc6721e7a8",
+    "weapon": "M700",
+    "code": "6JO1BQG0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "狙击枪",
+    "style": "5",
+    "tier": "",
+    "price": "5"
+  },
+  {
+    "id": "139b3e6071949c370155",
+    "weapon": "M4A1",
+    "code": "6JO0T2S0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "79ab4317713b9e638336",
+    "weapon": "MP5",
+    "code": "6JO126C0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "30开镜 30开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "9c2cc9cd3791716ff51e",
+    "weapon": "QJB201",
+    "code": "6JO1A5O0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "60",
+    "tier": "",
+    "price": "60"
+  },
+  {
+    "id": "b7326dd7c42ffd64796d",
+    "weapon": "M700",
+    "code": "6L6FING0F542CJAQCGMQF",
+    "mode": "全面战场",
+    "category": "狙击枪",
+    "style": "20新套件 20新套件",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "dbddbb0453f48077cf30",
+    "weapon": "M4A1",
+    "code": "6JO0T6K0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "60腰射 60腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "445e3b84e7f0f38b11e3",
+    "weapon": "MP5",
+    "code": "6JO12780B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "50腰射 50腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "7127307f85bb821a9002",
+    "weapon": "M249",
+    "code": "6JO1AO80B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "机枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "d5283e81946bd4512871",
+    "weapon": "R93",
+    "code": "6JO1BSC0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "狙击枪",
+    "style": "10",
+    "tier": "",
+    "price": "10"
+  },
+  {
+    "id": "b18b620d46800871400c",
+    "weapon": "AK-12",
+    "code": "6JO0TA00B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "1738a3d0e16d8bb84c2a",
+    "weapon": "MP7",
+    "code": "6JO12GK0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "60腰射 60腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "d64dce2280acfc1f3769",
+    "weapon": "SR-25",
+    "code": "6JO1C4G0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "射手步枪",
+    "style": "20",
+    "tier": "",
+    "price": "20"
+  },
+  {
+    "id": "f8046e1394490eb6ea0e",
+    "weapon": "AK-12",
+    "code": "6JO0TDK0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "75腰射 75腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "8ebf169626a2c0a6eb6a",
+    "weapon": "MP7",
+    "code": "6JO12IG0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "30开镜 30开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "e7a634efe8e1bc5bdb65",
+    "weapon": "SR-25",
+    "code": "6LQSI7408MRI19EV1VB6H",
+    "mode": "全面战场",
+    "category": "射手步枪",
+    "style": "20新套件 20新套件",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "fefb951ec9749efcf234",
+    "weapon": "AUG",
+    "code": "6JO0TJ00B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "57e15c2cd61a7a5ee3bc",
+    "weapon": "SMG-45",
+    "code": "6JO12V80B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "40腰射 40腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "b44aefd7e77d446af818",
+    "weapon": "杠杆",
+    "code": "6JO1C7O0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "射手步枪",
+    "style": "10",
+    "tier": "",
+    "price": "10"
+  },
+  {
+    "id": "d4e62c7bfaf23f9e0a24",
+    "weapon": "AUG",
+    "code": "6JO0TK00B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30三倍 30三倍",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "3b227b0d3d47e4f8cd47",
+    "weapon": "SMG-45",
+    "code": "6JO13000B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "40开镜 40开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "bbdcd8e74e6860c834af",
+    "weapon": "巴雷特",
+    "code": "6KJVFN407OULUBJA9PRPI",
+    "mode": "全面战场",
+    "category": "狙击枪",
+    "style": "12",
+    "tier": "",
+    "price": "12"
+  },
+  {
+    "id": "1fdbdb33aca2ed5e68a6",
+    "weapon": "K416",
+    "code": "6JO0TMS0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "45",
+    "tier": "",
+    "price": "45"
+  },
+  {
+    "id": "b91ab59f9bb8d6790316",
+    "weapon": "P90",
+    "code": "6JO13200B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "50开镜 50开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "05259554b4288b44bca6",
+    "weapon": "SVCH",
+    "code": "6LK5IKO07OULUBJA9PRPI",
+    "mode": "全面战场",
+    "category": "射手步枪",
+    "style": "20",
+    "tier": "",
+    "price": "20"
+  },
+  {
+    "id": "9979cd2faefcab76651b",
+    "weapon": "K416",
+    "code": "6JO0TO00B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "b2714dda57ca100e5529",
+    "weapon": "Vector",
+    "code": "6JO136O0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "40开镜 40开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "1bddd7c306cc53ca1ba9",
+    "weapon": "SCAR-H",
+    "code": "6JO0TU00B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "战斗步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "7d495ada348455d5168f",
+    "weapon": "QCQ171",
+    "code": "6JO13E40B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "30开镜 30开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "d7b659fa546fdb1b98aa",
+    "weapon": "AS Val",
+    "code": "6JO0U6C0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "015ff0d75fed289684c6",
+    "weapon": "MK4",
+    "code": "6JO13NK0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "48全自动腰射 48全自动腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "864dad84e122d6bc3ee5",
+    "weapon": "腾龙",
+    "code": "6JO0U8O0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "74ba1fa7a75ad3f7374e",
+    "weapon": "MK4",
+    "code": "6JO14400B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "48开镜 48开镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "382a00dc853c92c0c41f",
+    "weapon": "K437",
+    "code": "6JO0UB80B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "45",
+    "tier": "",
+    "price": "45"
+  },
+  {
+    "id": "4771611e160cc2a55569",
+    "weapon": "MK4",
+    "code": "6JO14BC0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "冲锋枪",
+    "style": "48三连发腰射 48三连发腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "65e9843003717eb4a92d",
+    "weapon": "K437",
+    "code": "6JO0UCC0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "9d9f29ab9ff86cf62381",
+    "weapon": "M7",
+    "code": "6JO0UG40B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "战斗步枪",
+    "style": "20",
+    "tier": "",
+    "price": "20"
+  },
+  {
+    "id": "767f145cada2b3d78b69",
+    "weapon": "M7",
+    "code": "6JO0UH00B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "战斗步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "8e9d1d6e27e16b3c7f46",
+    "weapon": "QBZ-95",
+    "code": "6JO0UIC0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "b418c0d14739d5c27819",
+    "weapon": "QBZ-95",
+    "code": "6JO0UO80B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30三倍 30三倍",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "31269615eb998c648060",
+    "weapon": "AKM",
+    "code": "6JO0V1C0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "70腰射 70腰射",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "eab922b335847b52f02c",
+    "weapon": "AKM",
+    "code": "6JO0V380B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "ebd5dc4d75c6c16de63f",
+    "weapon": "KC17",
+    "code": "6JO0V680B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "1f1edf5fe82b51602f45",
+    "weapon": "ASH-12",
+    "code": "6JO0VGC0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "战斗步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "da202059de26ebccae38",
+    "weapon": "ASH-12",
+    "code": "6JO0VPS0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "战斗步枪",
+    "style": "30三倍 30三倍",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "0a2127cce17acff9934d",
+    "weapon": "G3",
+    "code": "6JO0VTC0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "战斗步枪",
+    "style": "20三倍 20三倍",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "e6e59a0b60e2f3f3216e",
+    "weapon": "MK47",
+    "code": "6JO0VUO0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "c6398b5fc28432a983f5",
+    "weapon": "PTR-32",
+    "code": "6JO109C0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "f5dbca5338abd2892c11",
+    "weapon": "MCX-LT",
+    "code": "6JO10CK0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "2894525bf7726f38839c",
+    "weapon": "CAR-15",
+    "code": "6JO10E40B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "8b14b6ae37b6f865c6f8",
+    "weapon": "AR-57",
+    "code": "6JO10UG0B97T7MULLRJ3C",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "50",
+    "tier": "",
+    "price": "50"
+  },
+  {
+    "id": "617d8b09dfbcd5b882b1",
+    "weapon": "M16A4",
+    "code": "6KO8IL807OULUBJA9PRPI",
+    "mode": "全面战场",
+    "category": "突击步枪",
+    "style": "30",
+    "tier": "",
+    "price": "30"
+  },
+  {
+    "id": "3bcdbfe82c7421ec705b",
+    "weapon": "M14",
+    "code": "6JO0OIG04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "射手步枪",
+    "style": "红点",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "af97a8ba2a483a613bf5",
+    "weapon": "M14",
+    "code": "6JO0OT004LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "射手步枪",
+    "style": "轻语63开镜纯嘉豪",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "aa134788ea81da45a4f4",
+    "weapon": "M14",
+    "code": "6JO0P2804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "射手步枪",
+    "style": "短枪管大弹鼓",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "8ca22c6310cce5ae011b",
+    "weapon": "M14",
+    "code": "6LB7D1G07OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "射手步枪",
+    "style": "59操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "c1f591110b20db324e14",
+    "weapon": "AN94",
+    "code": "6LQSE9O08MRI19EV1VB6H",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "55操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "421a7b0d40d7cb4ec579",
+    "weapon": "SR-25",
+    "code": "6LQSKO008MRI19EV1VB6H",
+    "mode": "高操控方案",
+    "category": "射手步枪",
+    "style": "51操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "94705fc34c9b639a1eb3",
+    "weapon": "MDR",
+    "code": "6L6EH3807OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "62操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "3771f488ad2d1c74ef47",
+    "weapon": "QJB201",
+    "code": "6L6F1040F542CJAQCGMQF",
+    "mode": "高操控方案",
+    "category": "机枪",
+    "style": "60操速新套件",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "4110fcdca3a4548479f9",
+    "weapon": "RM277",
+    "code": "6KS5RAK07OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "50操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "7cffa5fad03f127a0000",
+    "weapon": "AR-57",
+    "code": "6JO0RN804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "55操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "bfddd7bcb9faf8b26d6b",
+    "weapon": "KC17",
+    "code": "6KS5S9O07OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "甲伤高削铁如泥",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "60fe21b621dd9b513e5a",
+    "weapon": "KC17",
+    "code": "6JO0P6S04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "61操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "462ef9038ba9300c2a23",
+    "weapon": "K437",
+    "code": "6JO0PDC04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "59操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "940efc617357912c541d",
+    "weapon": "腾龙",
+    "code": "6JO0PIG04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "爆头优先",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "ea3172ef8b6ade951d9c",
+    "weapon": "腾龙",
+    "code": "6JO0PK004LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "63操速消音",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "15e327715b0a95edda8e",
+    "weapon": "AS Val",
+    "code": "6JOFJI007OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "63操速爆发高",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "20c09298162bb0c8c303",
+    "weapon": "AS Val",
+    "code": "6JO0PR804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "2/4倍镜",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "730701019261334b31ed",
+    "weapon": "M7",
+    "code": "6JO0PT804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "战斗步枪",
+    "style": "60操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "7cf8b4dacae051c3606f",
+    "weapon": "M7",
+    "code": "6JO0PU804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "战斗步枪",
+    "style": "消音高手版",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "00f4c306df3e3301d15c",
+    "weapon": "AUG",
+    "code": "6JO0Q1C04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "轮椅枪",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "6ade14fd58ea8d7a0b2e",
+    "weapon": "AUG",
+    "code": "6JO0Q2C04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "59操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "426953d9d08d66209515",
+    "weapon": "K416",
+    "code": "6JO0Q4G04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "全能版",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "11d4a332c5cf06972b58",
+    "weapon": "K416",
+    "code": "6JUDCBS07OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "消音版",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "62f68430365bd342155b",
+    "weapon": "K416",
+    "code": "6JO0Q6C04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "60操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "6f12e1295a55d8196fe8",
+    "weapon": "ASh-12",
+    "code": "6JO0QHO04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "战斗步枪",
+    "style": "射速硬伤",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "7ad901433532d3599b05",
+    "weapon": "SR-3M",
+    "code": "6JO0QO804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "中规中矩",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "19cd536c78197cb34b15",
+    "weapon": "SR-3M",
+    "code": "6JO0QK804LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "62操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "ed599ab8a07a96c5e64e",
+    "weapon": "M250",
+    "code": "6JO0QQO04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "机枪",
+    "style": "57操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "b9bd2f79d8d7bd4615ac",
+    "weapon": "PKM",
+    "code": "6JO0QSO04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "机枪",
+    "style": "伤害高",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "bbbac6163b6d5b58e4d1",
+    "weapon": "MP7",
+    "code": "6JO0QUG04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "冲锋枪",
+    "style": "65操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "652d399f9bc6cd4e639e",
+    "weapon": "MK47",
+    "code": "6JO0R4O04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "弹道表现一般",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "c7db37ba1d8c18838c96",
+    "weapon": "MK47",
+    "code": "6K1MRP807OULUBJA9PRPI",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "带消音，开镜稍微慢一点点",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "735f858130fbe5513e09",
+    "weapon": "SCAR-H",
+    "code": "6JO0R6O04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "战斗步枪",
+    "style": "62操速",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "e550f1736ef7f865e289",
+    "weapon": "AK-12",
+    "code": "6JO0R9G04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "突击步枪",
+    "style": "一般",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "30c561f6631695483380",
+    "weapon": "MK4",
+    "code": "6JO0RBO04LB33KGUMEVKJ",
+    "mode": "高操控方案",
+    "category": "冲锋枪",
+    "style": "一般",
+    "tier": "",
+    "price": ""
+  },
+  {
+    "id": "e350ea3e740e095bd9aa",
+    "weapon": "沙鹰",
+    "code": "6LE7K4807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "手枪",
+    "style": "7发双修",
+    "tier": "",
+    "price": "800"
+  },
+  {
+    "id": "2c09c6b144e8dd86071b",
+    "weapon": "SG-552",
+    "code": "6LE6RQO07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30开镜",
+    "tier": "",
+    "price": "1600"
+  },
+  {
+    "id": "848fc7992f90517c8bb3",
+    "weapon": "AN94",
+    "code": "6LQSG0408MRI19EV1VB6H",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30开镜",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "f594e3e5a9ff663d3786",
+    "weapon": "AS Val",
+    "code": "6LE6MJ807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "45均衡",
+    "tier": "",
+    "price": "4280"
+  },
+  {
+    "id": "654cb6ee1f68514ffa1b",
+    "weapon": "左轮",
+    "code": "6LE7KC807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "手枪",
+    "style": "6发大狙",
+    "tier": "",
+    "price": "800"
+  },
+  {
+    "id": "d07cd47d019c6d36275a",
+    "weapon": "杠杆",
+    "code": "6LE75JC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "10双修",
+    "tier": "",
+    "price": "1600"
+  },
+  {
+    "id": "6af121e03070a7ff2a22",
+    "weapon": "AKM",
+    "code": "6LE6T1407OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "70腰射特化弹道",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "717dc5c79691e5ca307e",
+    "weapon": "AS Val",
+    "code": "6LE6MIG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "45双修",
+    "tier": "",
+    "price": "4280"
+  },
+  {
+    "id": "1b346cf920b26248f87b",
+    "weapon": "93R",
+    "code": "6LE7KHS07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "手枪",
+    "style": "18发开镜三连发",
+    "tier": "",
+    "price": "600"
+  },
+  {
+    "id": "de3facc7891bacfa4e61",
+    "weapon": "S12K",
+    "code": "6LE7JGO07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "霰弹枪",
+    "style": "10全自动腰射喷",
+    "tier": "",
+    "price": "1440"
+  },
+  {
+    "id": "03a11966cbc45ff50cdc",
+    "weapon": "AKM",
+    "code": "6LE6U1007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30开镜",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "23d2932a47a39a127f9e",
+    "weapon": "AS Val",
+    "code": "6LE6MJK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "45高操速",
+    "tier": "",
+    "price": "4240"
+  },
+  {
+    "id": "1ea0f1fa4def9f590376",
+    "weapon": "M1911",
+    "code": "6LE7L1C07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "手枪",
+    "style": "11发强于标配",
+    "tier": "",
+    "price": "500"
+  },
+  {
+    "id": "673e525670dcc123dcfe",
+    "weapon": "725",
+    "code": "6LF0FG004LB33KGUMEVKJ",
+    "mode": "黑潮爆破",
+    "category": "霰弹枪",
+    "style": "2腰射双管喷",
+    "tier": "",
+    "price": "1120"
+  },
+  {
+    "id": "eda8daeb4584588b75d2",
+    "weapon": "M700",
+    "code": "6LE712807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "5秒开镜",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "ee8961fd71eadce2c357",
+    "weapon": "M7",
+    "code": "6LE6O4K07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "战斗步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "4700"
+  },
+  {
+    "id": "1f0a2db84a0a37ebf4d2",
+    "weapon": "G18",
+    "code": "6LQSN5O08MRI19EV1VB6H",
+    "mode": "黑潮爆破",
+    "category": "手枪",
+    "style": "25发小冲锋枪",
+    "tier": "",
+    "price": "540"
+  },
+  {
+    "id": "7984549ff0beb1480dfc",
+    "weapon": "CAR-15",
+    "code": "6LE7T7C07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "1500"
+  },
+  {
+    "id": "7251ce0275aaf78c0488",
+    "weapon": "M700",
+    "code": "6LF9H1K07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "半自动两枪死",
+    "tier": "",
+    "price": "2420"
+  },
+  {
+    "id": "956376822353c93d1af6",
+    "weapon": "M7",
+    "code": "6LE6O3S07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "战斗步枪",
+    "style": "30高操速",
+    "tier": "",
+    "price": "4700"
+  },
+  {
+    "id": "f96508e9d5e7877a72ea",
+    "weapon": "CAR-15",
+    "code": "6LF0EG004LB33KGUMEVKJ",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30腰射特化弹道",
+    "tier": "",
+    "price": "1500"
+  },
+  {
+    "id": "7d841732d152caf68fbe",
+    "weapon": "M700",
+    "code": "6LF9HQK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "全自动",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "829ae2e72e1c46437e53",
+    "weapon": "MP7",
+    "code": "6LE6Q4407OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "60纯腰射",
+    "tier": "",
+    "price": "4240"
+  },
+  {
+    "id": "08c9c528c484ec12a7f6",
+    "weapon": "PTR-32",
+    "code": "6LE7TQ807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "1600"
+  },
+  {
+    "id": "2081f3d3bbb63d41a553",
+    "weapon": "复合弓",
+    "code": "6M80BN007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "弓弩",
+    "style": "腰射",
+    "tier": "",
+    "price": "2220"
+  },
+  {
+    "id": "a0f573042d3991bc3903",
+    "weapon": "MP7",
+    "code": "6LE6Q4G07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "40双修",
+    "tier": "",
+    "price": "4220"
+  },
+  {
+    "id": "8e4da2cc56da10c81599",
+    "weapon": "G3",
+    "code": "6LE7U7K07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "战斗步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "1600"
+  },
+  {
+    "id": "ade6dced636acebc4d05",
+    "weapon": "复合弓",
+    "code": "6M80BS007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "弓弩",
+    "style": "开镜",
+    "tier": "",
+    "price": "2220"
+  },
+  {
+    "id": "5870c5fbbd1a098290c5",
+    "weapon": "MP7",
+    "code": "6LE6Q3G07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "40开镜",
+    "tier": "",
+    "price": "4220"
+  },
+  {
+    "id": "bcb73a12c3d66b4b6281",
+    "weapon": "SMG-45",
+    "code": "6LE7VJS07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "25稳定开镜",
+    "tier": "",
+    "price": "1480"
+  },
+  {
+    "id": "81eec4cf0650db5aa847",
+    "weapon": "M249",
+    "code": "6LE7IBG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "30稳定",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "de57be88544e78aa6b4e",
+    "weapon": "MDR",
+    "code": "6LE70AK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30稳定",
+    "tier": "",
+    "price": "4340"
+  },
+  {
+    "id": "3c70c2eb2e0c3d505d20",
+    "weapon": "SMG-45",
+    "code": "6LE80HS07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "25双修",
+    "tier": "",
+    "price": "1500"
+  },
+  {
+    "id": "c602787b7b87893078a0",
+    "weapon": "FS-12",
+    "code": "6LE7J1007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "霰弹枪",
+    "style": "12腰射",
+    "tier": "",
+    "price": "2300"
+  },
+  {
+    "id": "0a06b578e35793938b01",
+    "weapon": "MDR",
+    "code": "6LE70H807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30高操速",
+    "tier": "",
+    "price": "4340"
+  },
+  {
+    "id": "37cf1926d86662b10773",
+    "weapon": "SMG-45",
+    "code": "6LF0DNG04LB33KGUMEVKJ",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "25移速流秒开镜",
+    "tier": "",
+    "price": "1500"
+  },
+  {
+    "id": "bd1357d0dc47684953bd",
+    "weapon": "RM277",
+    "code": "6LE7NKC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "324e1eced07278d81b96",
+    "weapon": "AWM",
+    "code": "6LE71FG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "5高初速",
+    "tier": "",
+    "price": "5620"
+  },
+  {
+    "id": "30bccbec0b00d74f24b5",
+    "weapon": "SKS",
+    "code": "6LE82DC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "20性价比连狙",
+    "tier": "",
+    "price": "1600"
+  },
+  {
+    "id": "393e6e1ac81f48a78705",
+    "weapon": "KC17",
+    "code": "6LE7R2K07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "2580"
+  },
+  {
+    "id": "ed339d225084168105e1",
+    "weapon": "AWM",
+    "code": "6LE71OC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "5高操速",
+    "tier": "",
+    "price": "5340"
+  },
+  {
+    "id": "bf5449c492f9d3a4b128",
+    "weapon": "SCAR-H",
+    "code": "6LEA5TS07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "战斗步枪",
+    "style": "20均衡",
+    "tier": "",
+    "price": "1600"
+  },
+  {
+    "id": "2654bae8ea9c553bd196",
+    "weapon": "AUG",
+    "code": "6LE7UGS07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30稳定两倍",
+    "tier": "",
+    "price": "2500"
+  },
+  {
+    "id": "6765f8ea14f4cc027126",
+    "weapon": "巴雷特",
+    "code": "6LE725007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "5高操速",
+    "tier": "",
+    "price": "5760"
+  },
+  {
+    "id": "d90e2ae91725b8959832",
+    "weapon": "MP5",
+    "code": "6LF0F1404LB33KGUMEVKJ",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "50纯腰射",
+    "tier": "",
+    "price": "1500"
+  },
+  {
+    "id": "74c2171191d2bbda99de",
+    "weapon": "AUG",
+    "code": "6LE7UOC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30高操速",
+    "tier": "",
+    "price": "2540"
+  },
+  {
+    "id": "1de07c07e88a8c101351",
+    "weapon": "巴雷特",
+    "code": "6LE72HG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "狙击枪",
+    "style": "5高初速",
+    "tier": "",
+    "price": "5880"
+  },
+  {
+    "id": "ee5dc67710c0ad21ef68",
+    "weapon": "M4A1",
+    "code": "6LE81IC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30腰射特化弹道",
+    "tier": "",
+    "price": "2380"
+  },
+  {
+    "id": "80be7a6f87b0cc5259ff",
+    "weapon": "SVCH",
+    "code": "6M80AO807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "25稳定",
+    "tier": "",
+    "price": "4220"
+  },
+  {
+    "id": "12edd25b4ede8d598398",
+    "weapon": "M4A1",
+    "code": "6LE81JG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30稳定两倍",
+    "tier": "",
+    "price": "2400"
+  },
+  {
+    "id": "d662365abb5afeff8a6d",
+    "weapon": "SVCH",
+    "code": "6M80B2C07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "25高操速",
+    "tier": "",
+    "price": "4260"
+  },
+  {
+    "id": "2453b62b69890c836be3",
+    "weapon": "M4A1",
+    "code": "6LE81LS07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30红点高操速",
+    "tier": "",
+    "price": "2380"
+  },
+  {
+    "id": "e7f1e910b847ddf1e120",
+    "weapon": "SR-25",
+    "code": "6LE78H807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "30短管高操速",
+    "tier": "",
+    "price": "3920"
+  },
+  {
+    "id": "5615a3bea41874ab701e",
+    "weapon": "SR-3M",
+    "code": "6LE84P007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "45纯腰射",
+    "tier": "",
+    "price": "2360"
+  },
+  {
+    "id": "9d3de64e1e453b475127",
+    "weapon": "SR-25",
+    "code": "6LE78J007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "30长管稳定",
+    "tier": "",
+    "price": "3880"
+  },
+  {
+    "id": "7e1c6e86f0b4b0971514",
+    "weapon": "MK4",
+    "code": "6LE85LC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "48发纯腰",
+    "tier": "",
+    "price": "2580"
+  },
+  {
+    "id": "b0c6d3dc0c84ff46c0b2",
+    "weapon": "SR-25",
+    "code": "6LQSGM008MRI19EV1VB6H",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "30短管新套件",
+    "tier": "",
+    "price": "3800"
+  },
+  {
+    "id": "1e2c7894028b1a531266",
+    "weapon": "MK4",
+    "code": "6LE86JK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "24开镜",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "ef91de4a60051c72ba2c",
+    "weapon": "M14",
+    "code": "6LE79D007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "30轻语高操速嘉豪",
+    "tier": "",
+    "price": "4020"
+  },
+  {
+    "id": "08b0da7846cbb3d1068d",
+    "weapon": "P90",
+    "code": "6LEA6QK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "50开镜",
+    "tier": "",
+    "price": "2600"
+  },
+  {
+    "id": "45d6e94adfeee474a1cf",
+    "weapon": "M14",
+    "code": "6LE79LK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "4060"
+  },
+  {
+    "id": "6801c39afac0b9d60fa5",
+    "weapon": "M14",
+    "code": "6LE79V407OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "射手步枪",
+    "style": "30稳定二倍",
+    "tier": "",
+    "price": "4020"
+  },
+  {
+    "id": "b5843d294b85959bb419",
+    "weapon": "汤姆逊",
+    "code": "6LEA9CK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "35双修",
+    "tier": "",
+    "price": "3960"
+  },
+  {
+    "id": "1cf66c2b7fe308fbcc9a",
+    "weapon": "汤姆逊",
+    "code": "6LEA8VK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "冲锋枪",
+    "style": "35高操速",
+    "tier": "",
+    "price": "4040"
+  },
+  {
+    "id": "83883156bfde46384bcd",
+    "weapon": "QJB201",
+    "code": "6LE7GL807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "30稳定两倍",
+    "tier": "",
+    "price": "3680"
+  },
+  {
+    "id": "3488f9026eba69e1ade3",
+    "weapon": "QJB201",
+    "code": "6LE7GS407OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "30高操速高速导气",
+    "tier": "",
+    "price": "3680"
+  },
+  {
+    "id": "a560a27a2d825bbad85c",
+    "weapon": "M250",
+    "code": "6LE7HA007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "75稳定",
+    "tier": "",
+    "price": "4120"
+  },
+  {
+    "id": "c22556bf6d27b451dc8b",
+    "weapon": "M250",
+    "code": "6LQSH8408MRI19EV1VB6H",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "125新套件",
+    "tier": "",
+    "price": "3980"
+  },
+  {
+    "id": "f710918bf39dc92c8267",
+    "weapon": "PKM",
+    "code": "6LE7HP807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "75稳定两倍",
+    "tier": "",
+    "price": "3400"
+  },
+  {
+    "id": "233aaa597c6df6b57000",
+    "weapon": "PKM",
+    "code": "6LQSOS408MRI19EV1VB6H",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "75腰射新套件",
+    "tier": "",
+    "price": "3400"
+  },
+  {
+    "id": "f8954ea2a5bb542d932a",
+    "weapon": "PKM",
+    "code": "6LE7N1K07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "30均衡",
+    "tier": "",
+    "price": "3580"
+  },
+  {
+    "id": "d43b9fe0fb913cf22e04",
+    "weapon": "PKM",
+    "code": "6LE7MQ407OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "机枪",
+    "style": "30高操速",
+    "tier": "",
+    "price": "3500"
+  },
+  {
+    "id": "f9a5d02ec838e914711e",
+    "weapon": "AR-57",
+    "code": "6LE7O3G07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "50双修",
+    "tier": "",
+    "price": "3500"
+  },
+  {
+    "id": "99f8c8d8e03da7845531",
+    "weapon": "AR-57",
+    "code": "6LE7OPO07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "50稳定两倍",
+    "tier": "",
+    "price": "3500"
+  },
+  {
+    "id": "cd5d04291f1a7d6f7dab",
+    "weapon": "AR-57",
+    "code": "6LE7P0007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "50高操速",
+    "tier": "",
+    "price": "3460"
+  },
+  {
+    "id": "5520bb25be995e68f78a",
+    "weapon": "MK47",
+    "code": "6LE7Q4007OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "40短管双修",
+    "tier": "",
+    "price": "4040"
+  },
+  {
+    "id": "1e79655a8fa631cbe12a",
+    "weapon": "MK47",
+    "code": "6LE7QHC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "40长管稳定",
+    "tier": "",
+    "price": "4060"
+  },
+  {
+    "id": "7757d38be3a72e8fafd1",
+    "weapon": "K437",
+    "code": "6LE7RI407OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30两倍",
+    "tier": "",
+    "price": "3700"
+  },
+  {
+    "id": "3467061848967f7d1aa9",
+    "weapon": "K437",
+    "code": "6LE7RPK07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30高操速",
+    "tier": "",
+    "price": "3680"
+  },
+  {
+    "id": "174bda1a1140be2a9866",
+    "weapon": "腾龙",
+    "code": "6LE7SDG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30稳导两倍",
+    "tier": "",
+    "price": "3600"
+  },
+  {
+    "id": "b4b98fa30ccf63e5c936",
+    "weapon": "腾龙",
+    "code": "6LE7SPG07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30高导高操速",
+    "tier": "",
+    "price": "7300"
+  },
+  {
+    "id": "8b84ad9f093307f163c0",
+    "weapon": "K416",
+    "code": "6LE831807OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30两倍",
+    "tier": "",
+    "price": "3560"
+  },
+  {
+    "id": "d2e89631087fb906ebf7",
+    "weapon": "K416",
+    "code": "6LE837S07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "突击步枪",
+    "style": "30高操速",
+    "tier": "",
+    "price": "3580"
+  },
+  {
+    "id": "084545d9fdb89c64252c",
+    "weapon": "ASH-12",
+    "code": "6LE83PC07OULUBJA9PRPI",
+    "mode": "黑潮爆破",
+    "category": "战斗步枪",
+    "style": "30爆头颗秒",
+    "tier": "",
+    "price": "3500"
+  }
+]

@@ -885,7 +885,9 @@
         fetch('./data/showcase.json').then(response => response.ok ? response.json() : []).catch(() => [])
       ]);
       const imported = await fetchWithTimeout(apiUrl('/api/tables'), {}, 4000).then(response => response.ok ? response.json() : []).catch(() => []);
-      tables = [...tables, ...imported.map(table => ({ ...table, dataUrl:apiUrl(table.dataUrl) }))];
+      const tablesById = new Map(tables.map(table => [table.id, table]));
+      imported.forEach(table => tablesById.set(table.id, { ...table, dataUrl: apiUrl(table.dataUrl) }));
+      tables = [...tablesById.values()];
       if (!tables.length) throw new Error('没有可用数据表');
       favoriteGroups = new Set([...favoriteGroups].map(key => DEFAULT_MODE_ORDER.some(name => key.startsWith(`${name}::`)) ? `${tables[0].id}::${key}` : key));
       renderTables();
