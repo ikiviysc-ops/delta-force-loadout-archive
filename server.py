@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Run the armory and public spreadsheet API: python3 server.py --port 4174."""
+"""Run the armory and public spreadsheet API: python3 server.py."""
 import argparse
 import hashlib
 import json
+import os
 import re
 import threading
 import urllib.parse
@@ -43,6 +44,13 @@ class Handler(SimpleHTTPRequestHandler):
     def origin_allowed(self):
         origin = self.headers.get('Origin')
         if not origin:
+            return True
+        configured = {
+            item.strip().rstrip('/')
+            for item in os.environ.get('IKIVIY_ALLOWED_ORIGINS', '').split(',')
+            if item.strip()
+        }
+        if origin.rstrip('/') in configured:
             return True
         hostname = urllib.parse.urlsplit('http://' + self.headers.get('Host', '')).hostname
         parsed = urllib.parse.urlsplit(origin)
@@ -110,6 +118,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--port', type=int, default=4174)
+    parser.add_argument('--port', type=int, default=int(os.environ.get('PORT', '4173')))
     args = parser.parse_args()
     ThreadingHTTPServer(('0.0.0.0', args.port), Handler).serve_forever()

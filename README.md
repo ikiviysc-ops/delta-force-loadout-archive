@@ -14,6 +14,17 @@ python3 server.py --port 4173
 
 也可只预览静态默认表：`python3 -m http.server 8000` 后访问 <http://127.0.0.1:8000/>。在线导入功能则须使用 `server.py`。
 
+### GitHub Pages 在线导入
+
+GitHub Pages 只能托管静态 HTML/CSS/JS，不能运行 `server.py`，所以 Pages 上的 `/api/import-table` 会返回 404，不能直接解析腾讯或金山链接。最简单的保留方案是：
+
+1. 把本仓库部署到支持 Docker 与持久磁盘的后端服务（例如 Render Starter）。仓库已提供 `Dockerfile` 和 `render.yaml`；Render 配置会把持久磁盘挂载到 `/app/.local-data`，服务启动后应能访问 `/api/tables`。
+2. 在后端服务环境变量设置 `IKIVIY_ALLOWED_ORIGINS` 为 Pages 完整来源，例如 `https://ikiviysc-ops.github.io`（多个来源用英文逗号分隔）。
+3. 将 `index.html` 的 `meta[name="ikiviy-api-base"]` 的空值改成后端 HTTPS 地址，例如 `https://ikiviy-table-api.onrender.com`，再提交并让 Pages 重新部署。
+4. 用户继续打开 GitHub Pages 地址；页面会把 `/api/tables` 和 `/api/import-table` 请求发送到后端，后端负责匿名读取公开表格。不要把需要登录的表格或任何账号资料放入服务。
+
+当前 Render 配置使用 Starter 付费实例和持久磁盘，确保新增表在重启后保留；若改用免费易休眠实例，则不要依赖已导入表长期保存。GitHub Pages 本身不能通过前端代码绕过 404，也不建议把第三方表格内容直接暴露给浏览器做跨域抓取。
+
 验证：`python3 -m unittest tests.test_table_import`；安装并提供 Chrome 后再运行 `npm run test:ui`。测试不部署，也不会提交。
 
 ## 在线表来源和权限

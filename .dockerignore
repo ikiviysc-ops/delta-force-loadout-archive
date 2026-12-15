@@ -1,0 +1,8 @@
+.git
+.gitignore
+.local-data
+node_modules
+__pycache__
+.screenshots
+.screenshots/
+tests

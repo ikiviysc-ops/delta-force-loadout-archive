@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ikiviy-table-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/tables
+    disk:
+      name: ikiviy-imported-tables
+      mountPath: /app/.local-data
+      sizeGB: 1
+    envVars:
+      - key: IKIVIY_ALLOWED_ORIGINS
+        sync: false

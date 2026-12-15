@@ -49,7 +49,14 @@ async function copySheet(page, tab) {
 
 async function read() {
   if (!/^https:\/\/www\.kdocs\.cn\/l\/[a-zA-Z0-9_-]{5,96}$/.test(link)) throw new Error('link');
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, chromiumSandbox: true, timeout: 15000 });
+  const launchOptions = {
+    headless: true,
+    chromiumSandbox: process.env.PLAYWRIGHT_NO_SANDBOX === '1' ? false : true,
+    timeout: 15000
+  };
+  if (process.env.PLAYWRIGHT_EXECUTABLE_PATH) launchOptions.executablePath = process.env.PLAYWRIGHT_EXECUTABLE_PATH;
+  else if (process.env.PLAYWRIGHT_USE_BUNDLED !== '1') launchOptions.channel = process.env.PLAYWRIGHT_CHANNEL || 'chrome';
+  const browser = await chromium.launch(launchOptions);
   try {
     const page = await browser.newPage({ locale: 'zh-CN', viewport: { width: 1680, height: 850 }, acceptDownloads: false, serviceWorkers: 'block' });
     page.setDefaultTimeout(6000);

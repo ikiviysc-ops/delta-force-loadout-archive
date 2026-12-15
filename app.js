@@ -24,7 +24,8 @@
   const emptyState = document.getElementById('empty-state');
   const toast = document.getElementById('toast');
 
-  const API_BASE = location.origin;
+  const configuredApiBase = document.querySelector('meta[name="ikiviy-api-base"]')?.content.trim();
+  const API_BASE = configuredApiBase ? configuredApiBase.replace(/\/$/, '') : location.origin;
   const apiUrl = path => new URL(path, API_BASE).href;
   async function fetchWithTimeout(url, options, timeoutMs) {
     const controller = new AbortController();
