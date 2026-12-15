@@ -7,10 +7,10 @@
 推荐用自带导入 API 的单一服务预览：
 
 ```bash
-python3 server.py --port 4174
+python3 server.py --port 4173
 ```
 
-打开 <http://127.0.0.1:4174/>。第一次配置金山表读入以及运行 UI 自动化测试前执行 `npm install`，并在本机安装 Google Chrome。没有 Chrome/Node 的环境仍可运行 Python 服务和浏览默认 Tencent 表；金山表不走匿名单元格 API，也不使用用户登录或读取本机剪贴板。
+打开 <http://127.0.0.1:4173/>。手机在同一局域网访问时，使用 Mac 的局域网 IP（例如 `http://192.168.x.x:4173/`）；页面和导入 API 共用 4173 端口，避免跨端口请求。第一次配置金山表读入以及运行 UI 自动化测试前执行 `npm install`，并在本机安装 Google Chrome。没有 Chrome/Node 的环境仍可运行 Python 服务和浏览默认 Tencent 表；金山表不走匿名单元格 API，也不使用用户登录或读取本机剪贴板。
 
 也可只预览静态默认表：`python3 -m http.server 8000` 后访问 <http://127.0.0.1:8000/>。在线导入功能则须使用 `server.py`。
 

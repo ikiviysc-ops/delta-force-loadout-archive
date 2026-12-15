@@ -1,7 +1,7 @@
 'use strict';
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
-const base = process.env.IKIVIY_TEST_URL || 'http://127.0.0.1:4174/';
+const base = process.env.IKIVIY_TEST_URL || 'http://127.0.0.1:4173/';
 
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true, chromiumSandbox: true });
@@ -143,6 +143,7 @@ const base = process.env.IKIVIY_TEST_URL || 'http://127.0.0.1:4174/';
     const phoneContext = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, colorScheme: 'dark', reducedMotion: 'no-preference' });
     const phone = await phoneContext.newPage();
     phone.on('pageerror', error => errors.push(error.message));
+    await phone.addInitScript(() => { try { Object.defineProperty(AbortSignal, 'timeout', { configurable: true, value: undefined }); } catch (_) {} });
     await phone.goto(base, { waitUntil: 'networkidle', timeout: 20000 });
     await phone.waitForSelector('.build-card', { timeout: 10000 });
     const firstCaption = await phone.locator('#stage-caption').textContent();
@@ -160,6 +161,14 @@ const base = process.env.IKIVIY_TEST_URL || 'http://127.0.0.1:4174/';
     await phoneCopy.evaluate(el => { window.__copyTapped = false; el.addEventListener('click', () => { window.__copyTapped = true; }, { once: true }); });
     await phoneCopy.tap({ position: { x: 6, y: 18 } });
     assert.equal(await phone.evaluate(() => window.__copyTapped), true, 'static touch copy control remains operable');
+    await phone.locator('.import-panel summary').click();
+    await phone.locator('#import-url').fill('https://docs.qq.com/sheet/invalid');
+    const importButton = phone.locator('#import-form button[type="submit"]');
+    await importButton.click();
+    await phone.waitForFunction(() => !document.querySelector('#import-form button[type="submit"]').disabled, null, { timeout: 10000 });
+    const importStatus = await phone.locator('#import-status').textContent();
+    assert.ok(importStatus.includes('公开表格链接') || importStatus.includes('公开访问权限'), `request reaches API without AbortSignal.timeout support: ${importStatus}`);
+    assert.equal(importStatus.includes('连接读取服务失败'), false, 'unsupported AbortSignal.timeout does not become a false connection failure');
     const phoneAnimations = await phone.locator('.build-card').first().evaluate(el => ({
       name: getComputedStyle(el.querySelector('.weapon-name')).animationName,
       image: getComputedStyle(el.querySelector('.weapon-photo')).animationName,

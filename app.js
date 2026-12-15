@@ -24,8 +24,17 @@
   const emptyState = document.getElementById('empty-state');
   const toast = document.getElementById('toast');
 
-  const API_BASE = location.port === '4173' ? `${location.protocol}//${location.hostname}:4174` : location.origin;
+  const API_BASE = location.origin;
   const apiUrl = path => new URL(path, API_BASE).href;
+  async function fetchWithTimeout(url, options, timeoutMs) {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
   const selectLabels = new Map([
     [tableFilter, document.getElementById('source-picker-label')],
     [categoryFilter, document.querySelector('#category-select-wrap [data-current]')],
@@ -874,7 +883,7 @@
         fetch('./data/weapon-assets.json').then(response => response.ok ? response.json() : {}).catch(() => ({})),
         fetch('./data/showcase.json').then(response => response.ok ? response.json() : []).catch(() => [])
       ]);
-      const imported = await fetch(apiUrl('/api/tables'), { signal:AbortSignal.timeout(4000) }).then(response => response.ok ? response.json() : []).catch(() => []);
+      const imported = await fetchWithTimeout(apiUrl('/api/tables'), {}, 4000).then(response => response.ok ? response.json() : []).catch(() => []);
       tables = [...tables, ...imported.map(table => ({ ...table, dataUrl:apiUrl(table.dataUrl) }))];
       if (!tables.length) throw new Error('没有可用数据表');
       favoriteGroups = new Set([...favoriteGroups].map(key => DEFAULT_MODE_ORDER.some(name => key.startsWith(`${name}::`)) ? `${tables[0].id}::${key}` : key));
@@ -897,7 +906,7 @@
     const button = event.currentTarget.querySelector('button[type="submit"]');
     button.disabled = true; status.textContent = '正在读取公开表格…';
     try {
-      const response = await fetch(apiUrl('/api/import-table'), { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:input.value.trim()}), signal:AbortSignal.timeout(180000) });
+      const response = await fetchWithTimeout(apiUrl('/api/import-table'), { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url:input.value.trim()}) }, 180000);
       const payload = await response.json();
       if (!response.ok) throw new Error(payload.error || '读取失败');
       const table = { ...payload.table, dataUrl:apiUrl(payload.table.dataUrl) };
