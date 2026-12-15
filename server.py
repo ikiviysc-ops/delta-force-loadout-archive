@@ -13,9 +13,48 @@ from scripts.table_import import DATA, ROOT, read_table, valid_url
 LOCK = threading.Lock()
 
 
+def bundled_table_entries():
+    manifest = ROOT / 'data' / 'tables.json'
+    if not manifest.exists():
+        return []
+    try:
+        entries = json.loads(manifest.read_text())
+    except (OSError, json.JSONDecodeError):
+        return []
+    if not isinstance(entries, list):
+        return []
+    bundled = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        table_id = entry.get('id')
+        data_url = entry.get('dataUrl')
+        if not isinstance(table_id, str) or not re.fullmatch(r'tbl_[a-f0-9]+', table_id):
+            continue
+        if data_url != f'./data/tables/{table_id}.json' or not (ROOT / 'data' / 'tables' / f'{table_id}.json').is_file():
+            continue
+        bundled.append({**entry, 'dataUrl': f'/api/tables/{table_id}'})
+    return bundled
+
+
 def table_list():
     path = DATA / 'tables.json'
-    return json.loads(path.read_text()) if path.exists() else []
+    imported = json.loads(path.read_text()) if path.exists() else []
+    by_id = {entry['id']: entry for entry in bundled_table_entries()}
+    if isinstance(imported, list):
+        by_id.update({entry['id']: entry for entry in imported if isinstance(entry, dict) and isinstance(entry.get('id'), str)})
+    return list(by_id.values())
+
+
+def table_builds(table_id):
+    stored = DATA / f'{table_id}.json'
+    if stored.is_file():
+        return json.loads(stored.read_text())
+    if any(entry['id'] == table_id for entry in bundled_table_entries()):
+        bundled = ROOT / 'data' / 'tables' / f'{table_id}.json'
+        if bundled.is_file():
+            return json.loads(bundled.read_text())
+    return None
 
 
 def save_json(path, value):
@@ -83,9 +122,9 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.respond(200, table_list())
         match = re.fullmatch(r'/api/tables/(tbl_[a-f0-9]+)', path)
         if match:
-            file = DATA / (match[1] + '.json')
             with LOCK:
-                return self.respond(200, json.loads(file.read_text())) if file.exists() else self.respond(404, {'error': '表格不存在'})
+                builds = table_builds(match[1])
+                return self.respond(200, builds) if builds is not None else self.respond(404, {'error': '表格不存在'})
         if path.startswith('/api/'):
             return self.respond(404, {'error': '接口不存在'})
         decoded = urllib.parse.unquote(path)

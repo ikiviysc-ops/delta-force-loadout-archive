@@ -31,7 +31,7 @@ GitHub Pages 只能托管静态 HTML/CSS/JS，不能运行 `server.py`，因此�
 
 ## 在线表来源和权限
 
-- 初始目录 `data/tables.json` 和默认原表保持不变。新导入的表及方案写进被 `.gitignore` 排除的 `.local-data/`，改动后重启无须重新导入；刷新保留来源目录。模式始终和来源表分离，收藏键按来源/模式/枪械隔离。
+- 初始 Tencent 表保留；公开金山表快照也随 `data/tables.json` 和 `data/tables/tbl_02945b7c4806de6d.json` 一起打包，并由 `server.py` 的 `/api/tables` 和 `/api/tables/<id>` 一并提供。新导入的其他表及方案写进被 `.gitignore` 排除的 `.local-data/`，重启本地服务后仍可读取；刷新保留来源目录。模式始终和来源表分离，收藏键按来源/模式/枪械隔离。
 - 默认腾讯公开链接：<https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl>。实现使用匿名访客会话读取公开各页；私密、分块或不完整响应直接拒绝，不会显示为成功导入。
 - 当前金山公开链接 <https://www.kdocs.cn/l/cjTRH8Q8lsOm> 已实测四个访客可读分页。`scripts/kdocs_reader.cjs` 驱动本地已安装的 Google Chrome，以访客页面提供的表格全选/复制操作在页面内读取文本；通过固定窗口/资源域和行列/字节上限限制，不解析登录资料、不请求隐藏 sheet API、不读取系统剪贴板。Python 解析器按各页实际列布局提取单项方案，安全跳过不能匹配到明确枪名的记录，并返回提示。
 - 金山读取需要正常公开协作/复制权限、Node.js 和已安装 Google Chrome。Chrome 登录提示只可通过访客页面的 Escape 关闭；若出现无法关闭的登录要求或访问策略改变，导入将失败并显示提示，不尝试绕过。
