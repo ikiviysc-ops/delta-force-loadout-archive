@@ -4,21 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111112">
-  <meta name="description" content="IKIVIY 三角洲最全改枪码，按枪械、评级和作战分类检索改装方案。">
+  <meta name="description" content="IKIVIY 三角洲行动工具站：改枪码、互动地图、物资行情、任务图鉴与战术规划。">
   <!-- GitHub Pages 部署后，把 content 改成外部 API 服务地址；本地留空即使用当前 origin。 -->
   <meta name="ikiviy-api-base" content="">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101114'/%3E%3Cpath d='M6 11h14l3 3h4v4h-5l-3-2H6zm8 7 2 8h2l1-8' fill='none' stroke='%23f04a63' stroke-width='2'/%3E%3C/svg%3E">
-  <title>IKIVIY 三角洲最全改枪码 · 实时更新</title>
+  <title>IKIVIY 三角洲行动工具站 · 改枪码与作战情报</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./showcase.css">
   <link rel="stylesheet" href="./design-polish.css">
+  <link rel="stylesheet" href="./portal.css">
   <script defer src="./star-border.js"></script>
   <script defer src="./app.js"></script>
+  <script defer src="./portal.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#armory">跳到改装方案</a>
+<body data-portal-page="armory">
+  <a class="skip-link" href="#portal-nav">跳到工具导航</a>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="枪械图鉴首页">
+    <a class="brand" href="?page=armory" data-home-link aria-label="返回改枪图鉴首页">
       <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8m2-7v4m-8-2v2"/></svg></span>
       <span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span>
     </a>
@@ -58,6 +60,18 @@
       </div>
     </section>
 
+    <nav class="portal-nav" id="portal-nav" aria-label="三角洲工具分类">
+      <a class="portal-nav-item" href="?page=armory" data-page="armory" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h12l3 3h3v4h-4l-3-2H3zm7 7 2 6h2l1-6M8 8V5h5v3"/></svg><span>改枪图鉴</span></a>
+      <a class="portal-nav-item" href="?page=maps" data-page="maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zm6-3v15m6-12v15"/><circle cx="12" cy="10" r="1.5"/></svg><span>地图情报</span></a>
+      <a class="portal-nav-item" href="?page=market" data-page="market"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17M7 15l4-4 3 2 6-7"/><path d="M16 6h4v4"/></svg><span>物资市场</span></a>
+      <a class="portal-nav-item" href="?page=archive" data-page="archive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v17H5zM8 2h8v4H8zm1 8h6m-6 4h6m-6 4h3"/></svg><span>任务图鉴</span></a>
+      <a class="portal-nav-item" href="?page=tactics" data-page="tactics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h16M6 15l4-5 3 2 5-7m-2 0h3v3"/><circle cx="6" cy="18" r="1"/><circle cx="18" cy="18" r="1"/></svg><span>战术工具</span></a>
+    </nav>
+
+    <section id="tool-hub" class="tool-hub" aria-labelledby="hub-title" hidden>
+      <div id="tool-page-content"></div>
+    </section>
+
     <section id="armory" class="armory-section" aria-labelledby="armory-title">
       <div class="section-heading">
         <div><p class="eyebrow"><span class="eyebrow-mark"></span> WEAPON LIBRARY</p><h2 id="armory-title">改装方案</h2></div>
@@ -71,6 +85,20 @@
               <button type="submit">读取并添加</button>
               <p id="import-status" role="status" aria-live="polite"></p>
             </form>
+          </details>
+          <details class="personal-tools">
+            <summary>工具箱</summary>
+            <div class="tools-menu">
+              <p>收藏与最近复制只保存在这台设备，可导出备份。</p>
+              <details class="tools-help"><summary>功能说明</summary><ul><li>预算只解析明确标注的 W / 万 / k 参考价（10k = 1W）；空价和纯数字不会被猜测。</li><li>最近复制保留本设备最近 20 套；最多选 3 套对比风格、评级、参考价与完整改枪码。</li><li>分享链接定位到具体来源、模式和方案；收藏及最近记录可导出备份。</li></ul></details>
+              <div class="tools-actions">
+                <button id="export-personal-data" type="button">导出个人数据</button>
+                <button id="import-personal-data" type="button">导入个人数据</button>
+                <button id="clear-recent-builds" type="button">清空最近复制</button>
+                <a href="https://github.com/ikiviysc-ops/delta-force-loadout-archive/issues" target="_blank" rel="noreferrer">反馈问题 ↗</a>
+              </div>
+              <input id="personal-data-file" type="file" accept="application/json" hidden>
+            </div>
           </details>
         </div>
       </div>
@@ -92,16 +120,42 @@
           <select id="tier-filter" class="native-select-source" aria-hidden="true" tabindex="-1"><option value="all">全部评级</option></select>
           <button class="custom-select-trigger edge-control" type="button" data-select="tier" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">改枪评级</span><span class="select-current" data-current>全部评级</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
         </div>
-        <button class="favorites-filter edge-control" id="favorites-filter" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>收藏</span><b id="favorite-count">0</b></button>
+        <div class="personal-filter-actions">
+        <button class="favorites-filter edge-control" id="favorites-filter" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>收藏</span><b id="favorite-count">0</b></button>
+        <button class="recent-filter edge-control" id="recent-filter" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg><span>最近复制</span><b id="recent-count">0</b></button>
+        </div>
       </div>
 
+      <details class="advanced-filters" id="advanced-filters">
+        <summary>预算与排序</summary>
+        <div class="advanced-filter-grid">
+          <div class="select-wrap custom-select-wrap" id="budget-select-wrap">
+            <select id="budget-filter" class="native-select-source" aria-hidden="true" tabindex="-1"><option value="all">全部预算</option><option value="20">不超过 20W</option><option value="40">不超过 40W</option><option value="60">不超过 60W</option><option value="100">不超过 100W</option><option value="known">仅有明确价格</option></select>
+            <button class="custom-select-trigger edge-control" type="button" data-select="budget" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">预算范围</span><span class="select-current" data-current>全部预算</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
+          </div>
+          <div class="select-wrap custom-select-wrap" id="sort-select-wrap">
+            <select id="sort-filter" class="native-select-source" aria-hidden="true" tabindex="-1"><option value="default">默认顺序</option><option value="price-asc">参考价从低到高</option><option value="price-desc">参考价从高到低</option><option value="name">枪名顺序</option></select>
+            <button class="custom-select-trigger edge-control" type="button" data-select="sort" aria-controls="select-popover" aria-haspopup="listbox" aria-expanded="false"><span class="select-caption">排列方式</span><span class="select-current" data-current>默认顺序</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
+          </div>
+          <p>预算只解析明确标注 W / 万 / k 的原表参考价（10k = 1W）；纯数字与空价格不会被猜作零成本。</p>
+        </div>
+      </details>
       <div class="results-bar"><p id="results-summary" aria-live="polite">载入方案中…</p><button class="reset-button" id="reset-filters" type="button"><span>重置筛选</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 5V2l-2 2a5.5 5.5 0 1 0 2.35 5.4M13 2H10"/></svg></button></div>
+      <div class="compare-bar" id="compare-bar" role="status" aria-live="polite" hidden><span><strong id="compare-count">0</strong> / 3 套方案已加入对比</span><div><button id="compare-open" type="button" disabled>查看对比</button><button id="compare-clear" type="button">清空</button></div></div>
       <div id="build-grid" class="build-grid" aria-live="polite" aria-busy="true"></div>
       <div id="empty-state" class="empty-state" hidden><span class="empty-cross" aria-hidden="true">×</span><h3>没有找到匹配方案</h3><p>试试更短的枪械名称，或调整筛选条件。</p><button class="button-quiet" id="empty-reset" type="button">清除筛选条件</button></div>
     </section>
+
+    <aside class="sponsor-slot" aria-label="品牌合作展示位预留">
+      <span class="sponsor-slot-mark" aria-hidden="true">IK</span>
+      <div><strong>品牌合作展示位</strong><p>为后续合作预留 · 当前未接入广告或第三方追踪</p></div>
+      <span class="sponsor-slot-tag">PARTNER SPACE</span>
+    </aside>
   </main>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8"/></svg></span><span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span></a><div class="footer-right"><span>方案源自公开分享表格</span><a href="https://fpsmeta.gg/delta-force-meta" target="_blank" rel="noreferrer">枪械图像：FPSMeta ↗</a><a href="https://delta-force-builds.onrender.com/" target="_blank" rel="noreferrer">图片来源：Delta Force Builds ↗</a><a href="./data/showcase.json" target="_blank" rel="noreferrer">皮肤图来源 ↗</a><a href="https://www.dfgqm.com/en/weapons" target="_blank" rel="noreferrer">图片来源：DFGQM ↗</a><a data-source-link href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始改枪码 ↗</a></div></footer>
+  <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="compare-title"><div class="compare-dialog-head"><div><p class="eyebrow"><span class="eyebrow-mark"></span> LOADOUT COMPARISON</p><h2 id="compare-title">方案对比</h2></div><button id="compare-close" class="dialog-close" type="button" aria-label="关闭方案对比">×</button></div><div id="compare-content" class="compare-content"></div></dialog>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="?page=armory" data-home-link aria-label="返回改枪图鉴首页"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M4 9h13l3 3h4v4h-5l-3-2H4zm7 5 2 8h2l1-8"/></svg></span><span class="brand-copy"><strong>IKIVIY</strong><small>DELTA FORCE · LOADOUT ARCHIVE</small></span></a><div class="footer-right"><span>方案源自公开分享表格</span><a href="https://fpsmeta.gg/delta-force-meta" target="_blank" rel="noreferrer">枪械图像：FPSMeta ↗</a><a href="https://delta-force-builds.onrender.com/" target="_blank" rel="noreferrer">图片来源：Delta Force Builds ↗</a><a href="./data/showcase.json" target="_blank" rel="noreferrer">皮肤图来源 ↗</a><a href="https://www.dfgqm.com/en/weapons" target="_blank" rel="noreferrer">图片来源：DFGQM ↗</a><a data-source-link href="https://docs.qq.com/sheet/DSWV2QWFZUENXZnRE?tab=phalkl" target="_blank" rel="noreferrer">原始改枪码 ↗</a></div></footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

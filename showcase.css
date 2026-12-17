@@ -103,11 +103,12 @@
   .stage-label { font-size: 6px; }
   .stage-label-top { top: 21px; right: 17px; }
   .stage-pause { left: 22px; top: 12px; font-size: 7px; }
-  .stage-arrow { width: 32px; height: 38px; top: 38%; border-color: rgba(255,255,255,.2); border-radius: 3px; background: rgba(8,8,10,.55); }
+  .stage-arrow { width: 44px; height: 44px; top: 38%; border-color: rgba(255,255,255,.2); border-radius: 3px; background: rgba(8,8,10,.55); }
   .stage-arrow-prev { left: 11px; }
   .stage-arrow-next { right: 11px; }
   .stage-arrow svg { width: 14px; }
-  .stage-progress { right: 17px; bottom: 10px; }
+  .stage-progress { right: 9px; bottom: 0; gap: 0; }
+  .stage-progress button { width: 44px; height: 44px; }
   .stage-source { left: 18px; bottom: 15px; font-size: 7px; }
   .mode-tabs { gap: 5px; margin-bottom: 12px; }
   .mode-tab { min-height: 34px; gap: 4px; padding-inline: 9px; font-size: 9px; }

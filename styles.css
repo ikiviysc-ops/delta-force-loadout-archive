@@ -100,6 +100,7 @@ main { max-width: 1110px; margin: 0 auto; padding: 0 25px; }
 /* Fixed-size cards and lazy local images keep the long two-column list calm while scrolling. */
 .build-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; gap: 13px; }
 .masonry-column { min-width: 0; display: flex; flex-direction: column; gap: 13px; }
+.build-grid.is-sorted .masonry-column { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 .build-card { min-width: 0; width: 100%; display: flex; flex-direction: column; overflow: hidden; border: 1px solid rgba(20,20,22,.075); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow-card); transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
 .build-card:hover { transform: translateY(-2px); border-color: rgba(191,16,45,.18); box-shadow: 0 5px 14px rgba(18,18,20,.055), 0 17px 38px rgba(18,18,20,.07); }
 .weapon-visual { height: clamp(106px, 14vw, 148px); position: relative; display: grid; place-items: center; overflow: hidden; border-bottom: 1px solid #ededee; background: #fbfbfb; }
